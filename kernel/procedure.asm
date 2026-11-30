@@ -73,6 +73,14 @@ createProcedure:
 	mov dword[edi+0x58], 0x40003000 ; PDHNDL->ALLOCADDR
 	mov dword[edi+0x60], 0x5001 ; Kernel
 
+	push edi
+	push ecx
+	add edi, 0x64
+	mov ecx, 7
+	rep stosd
+	pop ecx
+	pop edi
+
 	; Set up PDPT
 	movzx ecx, cx
 	mov edx, dword[ecx*8+0x1fffc]

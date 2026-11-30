@@ -15,12 +15,14 @@ start:
 	mov ss, ax
 	mov sp, 0x7c00
 
+	pusha
 	mov ax, 0x03
 	int 0x10
 
 	mov ah, 0x01
 	mov cx, 0x2607
 	int 0x10
+	popa
 
 	; Get kernel from disk
 	xor bx, bx
@@ -34,8 +36,10 @@ fileDescriptorRead:
 	mov es, ax ; segment
 
 	mov al, byte[si+2] ; size
+	pusha
 	mov ah, 0x02
 	int 0x13
+	popa
 
 	add si, 3
 	add cl, al ; next
@@ -48,6 +52,7 @@ fileDescriptorRead:
 	mov es, ax
 	mov di, 0x0000
 	mov byte[0x60c], 0
+
 bootRamFind:
 	; Get RAM block
 	mov eax, 0xe820

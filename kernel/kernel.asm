@@ -18,13 +18,6 @@ main:
 	; driver syscall
 	call kernelABIStart
 
-	; Initialize kernel data pages
-	mov word[0x5e0], 0x5001
-	mov word[0x5f8], 0x6001
-	mov word[0x5000], 0x83
-	mov word[0x5008], 0x4003
-	mov word[0x5ff8], 0x3001
-
 	; Set up page directory
 	mov eax, 0x5e0
 	mov cr3, eax

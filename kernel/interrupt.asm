@@ -16,6 +16,13 @@ registerInterrupt_err:
 
 IRQCall:
 	cli
+	push eax
+	mov ax, 0x21
+	mov ds, ax
+	mov es, ax
+	mov fs, ax
+	mov gs, ax
+	pop eax
 	mov dword[0x614], esp
 	mov word[0x5a0], 0x21
 	mov dword[0x59c], 0x7400

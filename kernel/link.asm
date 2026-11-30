@@ -209,7 +209,7 @@ mapDriver:
 	mov dword[0x200070], eax ; PDPT[3]
 
 	mov eax, 0x80000000
-	mov dh, 0
+	mov dh, 2
 	int 0x41
 	ret
 

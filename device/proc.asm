@@ -307,7 +307,7 @@ shell:
 shell_end:
 
 shellError:
-	db 10, "Error: file not found", 10, 0
+	db 10, "kproc: error: file not found", 10, 0
 shellError_end:
 
 shellStr:

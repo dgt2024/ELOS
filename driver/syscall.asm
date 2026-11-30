@@ -1,6 +1,4 @@
 kernelABIStart:
-	mov dword[0x802+0x0d*8], 0x8e000008
-	mov word[0x800+0x0d*8], tmp
 	; int 0x30 Return from ISR
 	mov dword[0x982], 0xae000008
 	mov word[0x980], IRQCall_return
@@ -29,10 +27,6 @@ kernelABIStart:
 	mov word[0x5008], 0x4003
 	mov word[0x5ff8], 0x3001
 	ret
-
-tmp:
-	cli
-	hlt
 
 kernelABIDriver:
 	inc dword[0x680]

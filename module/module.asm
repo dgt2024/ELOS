@@ -115,6 +115,14 @@ __cat_name:
 	db "cat"
 times 16 - ($ - __cat_name) db 0
 
+	dw __lspci_end - __lspci
+	db 01010011b
+	db 8
+	dd _LSECTOR+9
+__lspci_name:
+	db "lspci"
+times 16 - ($ - __lspci_name) db 0
+
 __bin_end:
 times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /mod/
 __mod:
@@ -136,7 +144,7 @@ times 14 db 0
 	dw __pit_end - __pit
 	db 01010011b
 	db 8
-	dd _LSECTOR+9
+	dd _LSECTOR+10
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -144,10 +152,18 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 8
-	dd _LSECTOR+10
+	dd _LSECTOR+11
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
+
+	dw __wrap_end - __wrap
+	db 01010011b
+	db 8
+	dd _LSECTOR+12
+__wrap_name:
+	db "wrap.sys"
+times 16 - ($ - __wrap_name) db 0
 
 __mod_end:
 times 512*4 - ($ - $$) db 0				; _LSECTOR+4 /config/mod.cfg
@@ -177,25 +193,39 @@ __ls:
 %include "bin/ls.asm"
 __ls_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/ls
+times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/cat
 
 section .binary.cat vstart=0x40002000
 __cat:
 %include "bin/cat.asm"
 __cat_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+9 /mod/pit.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+9 /bin/lspci
+
+section .binary.lspci vstart=0x40002000
+__lspci:
+%include "bin/lspci.asm"
+__lspci_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+10 /mod/pit.sys
 
 section .driver.pit vstart=0x80000000
 __pit:
 %include "module/common/pit.asm"
 __pit_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+10 /mod/ps2.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/ps2.sys
 
 section .driver.ps2 vstart=0x80000000
 __ps2:
 %include "module/common/ps2.asm"
 __ps2_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/wrap.sys
+
+section .driver.wrap vstart=0x80000000
+__wrap:
+%include "module/common/wrap.asm"
+__wrap_end:
 
 times 512 - ($ - $$) db 0

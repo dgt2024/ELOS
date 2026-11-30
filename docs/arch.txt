@@ -193,3 +193,22 @@ b3=0: 00|CLASS|SUBCLASS|PROG IF (CLASS IF b2,SUBCLASS IF b1,PROG IF IF b0)
 
 0x10=KEY_DOWN
 0x11=KEY_UP
+
+**WRAP usage**
+
+lspci:
+dev_init("WRAP", struct miscDevice)
+
+wrap:
+miscDevice.dev = dev
+dev_init("PCI ", struct miscDevice)
+
+pci:
+for all devices
+dev_init("WRAP", struct miscDevice)
+
+
+miscDevice
+	db flags
+	dw 0
+	dd data

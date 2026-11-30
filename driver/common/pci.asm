@@ -16,7 +16,16 @@ times 0x20 - ($ - pci_fdt) db 0
 	ret
 
 pci_readFunc:
-	movzx eax, word[edi]
+	cmp byte[edi], 1
+	je pci_readFunc_reg
+	mov eax, dword[edi+1]
+	mov al, cl
+	call pci_readPort
+	stosd
+	ret
+
+pci_readFunc_reg:
+	movzx eax, word[edi+1]
 	mov eax, dword[0x100004+eax*8]
 	mov al, cl
 	call pci_readPort
@@ -49,6 +58,9 @@ pci_initFunc_loop:
 	mov eax, ebx
 	call pci_readPort
 
+	cmp ax, 0xffff
+	je pci_initFunc_skipAll
+
 	test byte[edi], 0x04
 	jz pci_initFunc_skipdevice
 
@@ -60,11 +72,20 @@ pci_initFunc_skipdevice:
 	cmp ax, word[edi+5]
 	je pci_initFunc_found
 
+pci_initFunc_skipAll:
+
 	add ebx, 0x800
 	loop pci_initFunc_loop
+	call pci_initFunc_finish
 	ret
 
 pci_initFunc_typeloop:
+	mov eax, ebx
+	call pci_readPort
+
+	cmp ax, 0xffff
+	je pci_initFunc_typeloopiterate
+
 	mov bl, 0x08
 	mov eax, ebx
 	call pci_readPort
@@ -97,7 +118,10 @@ pci_initFunc_skipprogif:
 pci_initFunc_typeloopiterate:
 	add ebx, 0x100
 	loop pci_initFunc_typeloop
+	call pci_initFunc_finish
+	ret
 
+pci_initFunc_finish:
 	pushad
 	movzx esi, word[edi+1]
 	lea esi, [0x100004+esi*8]

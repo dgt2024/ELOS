@@ -115,7 +115,7 @@ listCSVLoop:
 
 	pop eax
 
-	cmp byte[edi], 0
+	cmp byte[edi+1], 0
 	jne listCSVLoop
 	sti
 

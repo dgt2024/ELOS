@@ -30,7 +30,8 @@ ata_initFunc:
 	int 0x40
 	push edx
 
-	mov word[ata_initFunc_pciData], dx ; dx=PCI DVHNDL
+	mov word[ata_initFunc_pciData+1], dx ; dx=PCI DVHNDL
+	mov byte[ata_initFunc_pciData], 1
 
 	mov eax, "PCI "
 	mov dh, 14

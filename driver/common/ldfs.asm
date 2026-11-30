@@ -148,7 +148,8 @@ ldfs_pwd:
 
 ldfs_ctrlFunc:
 	push ecx
-	mov word[ldfs_mainDevType], cx
+	mov byte[ldfs_mainDevType], 1
+	mov word[ldfs_mainDevType+1], cx
 
 	mov eax, "PCI "
 	mov dh, 14

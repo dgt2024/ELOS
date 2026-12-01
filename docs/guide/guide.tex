@@ -1,17 +1,21 @@
 \documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}
+
 \begin{document}
+\pagenumbering{roman}
 \title{Programmer's guide to ELOS7}
 \author{Dave Stropp}
 \date{\today}
 \maketitle
+\includegraphics[width=15cm]{logo.png}
+\newpage
 
-\pagenumbering{roman}
 \tableofcontents
 \newpage
 \pagenumbering{arabic}
 
 \section{Preface}
-A brief note, this book is my first book ever, and hence my first LaTeX product, excluding the few tutorials and guides I've done in a short lapse of time.
+A brief note, this book is my first book ever, and hence my first LaTeX product, excluding the few tutorials and guides I've done in a short lapse of time. I've been writing this for 2 days
 
 I've been writing this book during the development of the operating system ELOS7 as well, and as of the writing of this paragraph, ELOS7 is 20 days old and has a few miscellaneous applications for the user.
 
@@ -26,26 +30,104 @@ If you somehow got to be in HackerNews or the OS Development forum in around oct
 Ironically it wasn't a very popular post, and the few people who got to run it, got to experience a very expected triple fault. Now I can't easily answer whether that lead to nowadays' ELOS7 but you could take any past ELOS versions as small learning bumps that stacked, helped me pass through all the walls of OS development, which is pretty complex, I can't lie.
 
 
-ELOS1 was my first 32-bit OS, as its "predecesor" (It's not really part of the ELOS family), CubeOS was a 16-bit OS with a RAM filesystem and a few apps. Now if you've been into IT, or maybe even if you're a bit interested into it, you might know the term "vibe-coding", which I personally thought would work, what did innocent me expect? free code, and as every developer who has tried AI to do anything of complex level knows, this methodology never ends up going well, and I thus learn the advantages and disadvantages of AI, in a pretty harsh way.
+ELOS1 was my first 32-bit OS, as its "predecessor" (It's not really part of the ELOS family), CubeOS was a 16-bit OS with a RAM filesystem and a few apps. Now if you've been into IT, or maybe even if you're a bit interested into it, you might know the term "vibe-coding", which I personally thought would work, what did innocent me expect? free code, and as every developer who has tried AI to do anything of complex level knows, this methodology never ends up going well, and I thus learn the advantages and disadvantages of AI, in a pretty harsh way.
 
 Now, ELOS1 development is not special compared to other indie operating systems, not because it was made fully in assembly, but because even before the changes that lead to the triple fault were made, it had never been stable.
 
 
 One of my most remarkable experiences with LLMs and code, was during the development of this iteration, where I thought of the driver guides as too complex for me. Therefore as a resort I tried to use AI, which after a long combination of events, lead to an unsurprisingly unstable PS/2 mouse driver which unfortunately took the project to a halt.
-I couldn't find my way out of this terrible bug so I scrapped the well over 1800 lines of code
+I couldn't find my way out of this terrible bug so I scrapped the well over 1800 lines of code to now try and make a much more formalized architecture.
 
-\section{Vocabulary}
-This section will just be made for the people who aren't too knowledgeable on this topic of operating systems and don't understand terminology.
+\subsection{ELOS2}
+Whilst I planned Kasmon OS 2.0, I saw my alledgedly functional windowing system (A bunch of framebuffers) and decided to start like this. And with this, Kasmon OS 2.0 began in November 2025.
 
-Note this meanings are worded by myself so that's how I understand them and hence I might be wrong in one or two words and please don't base this meaning for real-life applications.
+During development, I made a compositing windowing system, a dynamic memory allocator and many more things that Kasmon OS 1.0 had, except on the other side, most of the features Kasmon OS 1.0 had, weren't made in 2.0.
 
-They're going to be short, so I'd recommend you look up these terms up on your favorite web browser, a dictionary (though most of these words are particularly technical) or ask a wise person who knows on the topics
+
+During the development of this iteration, I decided to change name to the OS and tried to find an acronym because I liked them a lot and are much easier ways to find a name for it, and I went for ELOS.
+
+Now after some time, I decided to add applications and multitasking (which Kasmon OS 1.0 crudely had) until I stumbled upon a problem of modularity, where if I added this, I'd have to basically rewrite most of the code. Therefore for the next iterations I'd try to add as much modularity as possible, introducing ELOS3.
+
+\subsection{ELOS3}
+ELOS3 and ELOS3.1 are, in my opinion, the versions I support the least and for its time, were the ones that lasted the least. I had just learnt Linux used a methodology where everything is a file so i tried to copy it. I took it too literally and tried to bootstrap the whole thing from just a tiny bit of code.
+
+\subsubsection{ELOS3.1}
+I somehow didn't notice the failure of ELOS3 as something to learn from, and still tried something even worse. I tried to make a small snippet of code, and tried to code everything with just ones and zeroes, which using logic, can't really go that well.
+
+\subsection{ELOS4}
+I learned about L4 and MINIX and decided to take a shot with it, and ended up with a microkernel in 6 days and under 1.1KB.
+Fortunately I got to the point where it had most of the previous ELOS versions' features rather well, whilst still reaching a level of modularity where I could technically pass off to any feature I wanted
+
+\subsubsection{ELOS4.1}
+I decided to launch ELOS4 as just the kernel, and began developing ELOS4.1 on top of ELOS4 kernel. I still got to brush off a few bytes here and there on the kernel, reaching just around 800 bytes and added a lot more features, drivers and applications except it didn't have an UI.
+
+\subsection{ELOS5}
+I noticed a lot of the memory map was really unorganized and could easily have been cleaned up, and so I did. Minimum requirements went from 5MB RAM to 1MB RAM.
+
+Until I reached the point which even I thought I couldn't get past, and using statistics, I can say most hobby operating systems don't include this in their features: paging.
+
+Now whilst I tried my best to add it, I noticed the kernel which I had developed in 6 days was not modular enough to add it and noticed paging was not something to just brush off for later, but instead needed reciprocality from the start.
+
+\subsection{ELOS6}
+I could say this is one of the best results from the ELOS family, that I've developed since I began OS development, not only because it joined ELOS1, ELOS2 and ELOS4 but it added paging, and is probably the most stable version I've developed since.
+
+\subsubsection{ELOS6.1}
+I could proudly say it got really far and decided to start adding optional features, which is why I changed to ELOS6.1. I added enough it even got to have an ethernet driver, notepad and many other applications that I never thought I could ever do.
+
+I now wanted to change the windowing system from being tiling, to being through a framebuffer, which unfortunately pointed to a problem of modularity and readability as the project was one file reaching to well over 3700 lines.
+
+\subsection{ELOS7}
+\label{arch}
+Now the latest version I've written yet until now and for the first time since the ELOS family began, I decided to study the architecture of daily, usable, operating systems such as Windows NT or Linux.
+
+I learned enough about it, I think this is the version ELOS5 could've been if it had begun with paging, and had a much better organized architecture.
+
+Now, this is just a brief history about all these operating systems except I'm skipping technicalities as this chapter is made just for the people who wondered how the ELOS' roots began.
+
+\section{Architecture: Conceptually}
+ELOS7's architecture is built mainly from a couple existing operating systems, whose architecture I took inspiration from, and might be noticeable further in the guide.
+
+I'm going to explain the architecture first seeing it conceptually, so then, I can further explain its technicalities and implementation.
+
+\subsection{Design Principles: Methodology}
+As history shows, ELOS7 attempts modularity by creating an universal way of communicating data, devices, drivers, code, and more.
+
+There are various types of arguments functions can take: handles, pointers, structs and other forms of data, of which the most important one are handles.
+
+\subsubsection{Handles}
+A handle is a 16-bit unsigned index in an array of data structures. Each containing data various subsystems may need.
 
 \begin{description}
-	\item[Vibe-coding:] Using only AI to code a subsystem or the whole product
-	\item[LLM:] Large Language Models, better known as AI, except they're two different things (all LLMs are AIs, but not all AIs are LLMs)
-	\item[Bug:] Problem with code in which a program can do something not wanted by the developer.
-	\item[PS/2:] An old port interface used for mouse and keyboard later replaced by USB
+	\item[CMHNDL:] Common Memory HaNDLe
+	\item[DVHNDL:] DeVice HaNDLe
+	\item[DDHNDL:] Driver Data HaNDLe
 \end{description}
+
+Each handle has a different use and can share value even if they're not the same thing.
+
+\subsubsection{CMHNDL}
+A common memory handle is a handle made to point to memory addresses, even if they are MMIO. One type of CMHNDL is a PDHNDL, which stands for Program Data HaNDLe, that as the name says, consists of data that the scheduler or the program itself might use.
+
+They consist of many fields, including: flags showing the priviledge, type and usage of a range of memory; another handle pointing to a PDHNDL which shows the owner, the address it points to and statistics used for miscellaneous purposes, optimizing for more data handles and therefore, more memory.
+
+I won't get further into the data structure itself of the CMHNDL but you can easily find you way into it, in the guide's section specialized for it.
+
+\subsubsection{DVHNDL}
+A device handle points to an abstraction of a software or a hardware component, callable by any entity, without requiring knowledge of the device implementation, by just using one of 8 universally callable functions: init, open, read, misc, fnsh, clos, writ and ctrl; each made for distinct functions defined by the driver
+
+Each device handle has various fields as well: the type of device, a type ID (each type has a different array), a driver that receives the data called to the device, and contact information, where in union with the type, can help know what the device actually is, from a hardware perspective (with some exceptions).
+
+\subsubsection{DDHNDL}
+A driver handle is very similar to a common memory handle as well. Driver handles can't be used directly by programs, except if they're called through a device, which makes it differ from common memory.
+
+A driver does not necessarily imply the device is hardware, but instead can act as a "fake device" such as the filesystem or the kernel logging system.
+
+A device when used, calls a driver and gives it the device's contact info, and the arguments the callee added, which for all 8 functions are pointer and data.
+
+\subsection{Kernel}
+
+Now, I would personally recommend you understand and study, even briefly, the source code of the kernel before you switch to a deeper level of technical knowledge on the OS so that's why I will now explain the structure of the source code and the boot order
+
+\subsubsection{Booting}
 
 \end{document}

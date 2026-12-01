@@ -24,8 +24,8 @@ times 512 * 8 - ($ - $$) db 0
 section .program vstart=0x40002000
 %include "device/proc.asm"
 times 512 * 2 - ($ - $$) db 0
-section .driver.uart vstart=0x80000000
-%include "driver/common/uart.asm"
+section .driver.kmsg vstart=0x80000000
+%include "driver/common/kmsg.asm"
 times 512 - ($ - $$) db 0
 section .driver.out vstart=0x80000000
 %include "driver/common/out.asm"

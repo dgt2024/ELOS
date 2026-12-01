@@ -1,4 +1,3 @@
-
 ; Linked Data Filesystem
 ldfs_fdt:
 	dd 0, 0, ldfs_readFunc, 0, 0, 0, 0, ldfs_ctrlFunc

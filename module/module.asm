@@ -157,10 +157,18 @@ times 15 db 0
 	db ".."
 times 14 db 0
 
-	dw __pit_end - __pit
+	dw __uart_end - __uart
 	db 01010011b
 	db 8
 	dd _LSECTOR+12
+__uart_name:
+	db "uart.sys"
+times 16 - ($ - __uart_name) db 0
+
+	dw __pit_end - __pit
+	db 01010011b
+	db 8
+	dd _LSECTOR+13
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -168,7 +176,7 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 8
-	dd _LSECTOR+13
+	dd _LSECTOR+14
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
@@ -176,7 +184,7 @@ times 16 - ($ - __ps2_name) db 0
 	dw __wrap_end - __wrap
 	db 01010011b
 	db 8
-	dd _LSECTOR+14
+	dd _LSECTOR+15
 __wrap_name:
 	db "wrap.sys"
 times 16 - ($ - __wrap_name) db 0
@@ -238,7 +246,14 @@ __lsdev:
 %include "bin/lsdev.asm"
 __lsdev_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/pit.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/uart.sys
+
+section .driver.uart vstart=0x80000000
+__uart:
+%include "module/common/uart.asm"
+__uart_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/pit.sys
 
 section .driver.pit vstart=0x80000000
 __pit:

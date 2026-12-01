@@ -23,6 +23,9 @@ out_sendFunc:
 out_sendFunc_loop:
 	lodsb
 
+	cmp al, 0x01
+	je out_sendFunc_newline
+
 	cmp al, 0x08
 	je out_sendFunc_backspace
 

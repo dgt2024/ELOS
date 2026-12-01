@@ -1,21 +1,21 @@
 kmsg_fdt:
-	dd 0, 0, 0, 0, 0, 0, kmsg_wrteFunc, 0
+	dd 0, 0, kmsg_readFunc, 0, 0, 0, kmsg_wrteFunc, 0
 times 0x20 - ($ - kmsg_fdt) db 0
 	mov al, 0x00
 	mov ebx, "KMSG"
 	mov dh, 15
 	int 0x40
 
-	mov dword[kmsg_buffptr], kmsg_buff
+	mov dword[kmsg_buffptr], kmsg_buff+1
 	ret
 
 kmsg_wrteFunc:
 	mov esi, dword[kmsg_buffptr]
-	add esi, ebx ; if ptr+size >= buff+2048, reset buff
+	add esi, ecx ; if ptr+size >= buff+2048, reset buff
 
 	cmp esi, kmsg_buff+2048
-	je kmsg_wrteFunc_reset
-	mov dword[kmsg_buffptr], kmsg_buff
+	jb kmsg_wrteFunc_reset
+	mov dword[kmsg_buffptr], kmsg_buff+1
 kmsg_wrteFunc_reset:
 	xchg esi, edi
 
@@ -41,8 +41,40 @@ kmsg_wrteFunc_reset:
 	int 0x40
 	ret
 
+kmsg_readFunc:
+	mov edi, kmsg_buff
+
+kmsg_readFunc_loop:
+	push ecx
+	mov al, 0x01
+	mov ecx, 0xffffffff
+	repne scasb
+
+	dec edi
+
+	push edi
+	mov al, 0x02
+	mov ecx, 0xffffffff
+	repne scasb
+
+	not ecx
+	mov edi, dword[esp]
+
+	mov ax, 1
+	mov dh, 1
+	mov bl, 6
+	int 0x42
+	pop edi
+	pop ecx
+	inc edi
+	loop kmsg_readFunc_loop
+	ret
 
 kmsg_buffptr:
 	dd 0
 
+kmsg_outdev:
+	dw 0
+
 kmsg_buff:
+	db 10

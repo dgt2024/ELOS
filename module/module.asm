@@ -139,6 +139,14 @@ __lsdev_name:
 	db "lsdev"
 times 16 - ($ - __lsdev_name) db 0
 
+	dw __dmesg_end - __dmesg
+	db 01010011b
+	db 8
+	dd _LSECTOR+12
+__dmesg_name:
+	db "dmesg"
+times 16 - ($ - __dmesg_name) db 0
+
 __bin_end:
 times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /mod/
 __mod:
@@ -160,7 +168,7 @@ times 14 db 0
 	dw __uart_end - __uart
 	db 01010011b
 	db 8
-	dd _LSECTOR+12
+	dd _LSECTOR+13
 __uart_name:
 	db "uart.sys"
 times 16 - ($ - __uart_name) db 0
@@ -168,7 +176,7 @@ times 16 - ($ - __uart_name) db 0
 	dw __pit_end - __pit
 	db 01010011b
 	db 8
-	dd _LSECTOR+13
+	dd _LSECTOR+14
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -176,7 +184,7 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 8
-	dd _LSECTOR+14
+	dd _LSECTOR+15
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
@@ -184,7 +192,7 @@ times 16 - ($ - __ps2_name) db 0
 	dw __wrap_end - __wrap
 	db 01010011b
 	db 8
-	dd _LSECTOR+15
+	dd _LSECTOR+16
 __wrap_name:
 	db "wrap.sys"
 times 16 - ($ - __wrap_name) db 0
@@ -246,28 +254,35 @@ __lsdev:
 %include "bin/lsdev.asm"
 __lsdev_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/uart.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+11 /bin/lsdev
+
+section .binary.dmesg vstart=0x40002000
+__dmesg:
+%include "bin/dmesg.asm"
+__dmesg_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/uart.sys
 
 section .driver.uart vstart=0x80000000
 __uart:
 %include "module/common/uart.asm"
 __uart_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/pit.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+13 /mod/pit.sys
 
 section .driver.pit vstart=0x80000000
 __pit:
 %include "module/common/pit.asm"
 __pit_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/ps2.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+14 /mod/ps2.sys
 
 section .driver.ps2 vstart=0x80000000
 __ps2:
 %include "module/common/ps2.asm"
 __ps2_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+13 /mod/wrap.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+15 /mod/wrap.sys
 
 section .driver.wrap vstart=0x80000000
 __wrap:

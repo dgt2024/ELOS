@@ -1,6 +1,7 @@
 ; ATA driver (PCI native and IDE legacy)
 ata_fdt:
-	dd ata_initFunc, 0, ata_readFunc, 0, ata_fnshFunc, 0, 0, 0
+	dd ata_initFunc, 0, ata_readFunc, 0
+	dd ata_fnshFunc, 0, ata_writeFunc, 0
 times 0x20 - ($ - ata_fdt) db 0
 	mov al, 0x00
 	mov ebx, "ATA "
@@ -205,6 +206,28 @@ ata_readFunc:
 	mov al, 0x20 ; ATA_CMD_READ_PIO = 0x20
 	out dx, al
 	
+	call ata_polling
+
+	mov ecx, 0x100
+	sub dx, 7 ; port+0
+	rep insw
+	ret
+
+ata_writeFunc:
+	call ata_useDevice
+	add dx, 2 ; port+7
+	mov al, 0x30 ; ATA_CMD_WRITE_PIO = 0x20
+	out dx, al
+	
+	call ata_polling
+
+	mov esi, edi
+	mov ecx, 0x100
+	sub dx, 7 ; port+0
+	rep outsw
+	ret
+
+ata_polling:
 	add dx, 5 ; port+12
 	times 4 in al, dx ; wait 400ns
 
@@ -214,10 +237,6 @@ ata_waitBsy:
 
 	test al, 0x80
 	jnz ata_waitBsy
-
-	mov ecx, 0x100
-	sub dx, 7 ; port+0
-	rep insw
 	ret
 
 ata_useDevice:

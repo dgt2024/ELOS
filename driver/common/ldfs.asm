@@ -10,17 +10,51 @@ times 0x20 - ($ - ldfs_fdt) db 0
 	ret
 
 ldfs_readFunc:
+	call ldfs_findFile
+	jc ldfs_readFunc_err
+
+	mov ecx, 0xffffffff
+	mov al, 0
+	repne scasb
+	dec edi
+
+	movzx ecx, word[esi]
+	dec ecx
+	shr ecx, 9
+	inc ecx
+ldfs_findFile_readLoop:
+	pushad
+	mov ecx, dword[ldfs_pwd]
+	mov ax, word[ldfs_disk]
+	mov dh, 13
+	mov bl, 2
+	int 0x40
+	popad
+
+	add edi, 508 ; next sector
+
+	mov eax, dword[edi]
+	mov dword[ldfs_pwd], eax
+	loop ldfs_findFile_readLoop
+	clc
+	ret
+
+ldfs_readFunc_err:
+	stc
+	ret
+
+ldfs_findFile:
 	mov eax, dword[0x7df8]
 	mov dword[ldfs_pwd], eax
 
 	mov ax, word[0x7dfc]
 	mov word[ldfs_pwd+4], ax
 
-	mov dword[ldfs_readFunc_ptr], edi
+	mov dword[ldfs_findFile_ptr], edi
 
 	mov bl, 0x80
 
-ldfs_readFunc_loop:
+ldfs_findFile_loop:
 	pushad
 	mov edi, ldfs_free
 	mov ecx, dword[ldfs_pwd]
@@ -39,23 +73,23 @@ ldfs_readFunc_loop:
 	mov al, '/'
 	repne scasb
 
-	je ldfs_readFunc_fileItem
+	je ldfs_findFile_fileItem
 
 	mov bl, 0
 
-ldfs_readFunc_fileItem:
+ldfs_findFile_fileItem:
 	sub edx, ecx
 	sub edi, edx
 	dec edx
-ldfs_readFunc_findLoop:
+ldfs_findFile_findLoop:
 	cmp byte[esi+edx+8], 0
-	jne ldfs_readFunc_nextItem
+	jne ldfs_findFile_nextItem
 
 	cmp byte[esi+edx+7], 0
-	je ldfs_readFunc_nextItem
+	je ldfs_findFile_nextItem
 
 	test byte[esi+2], bl
-	jnz ldfs_readFunc_nextItem
+	jnz ldfs_findFile_nextItem
 
 	push edi
 	push esi
@@ -63,13 +97,13 @@ ldfs_readFunc_findLoop:
 
 	mov ecx, edx
 	add esi, 8
-ldfs_readFunc_strcmp:
+ldfs_findFile_strcmp:
 	lodsb
 
 	scasb
-	jne ldfs_readFunc_nextItem_PUSH
+	jne ldfs_findFile_nextItem_PUSH
 
-	loop ldfs_readFunc_strcmp
+	loop ldfs_findFile_strcmp
 
 	pop ecx
 	pop esi
@@ -87,64 +121,33 @@ ldfs_readFunc_strcmp:
 	inc edi
 
 	cmp byte[edi-1], ';'
-	je ldfs_readFunc_end
+	je ldfs_findFile_end
 
 	cmp byte[edi-1], 0
-	jne ldfs_readFunc_loop
-ldfs_readFunc_end:
-	mov ecx, 0xffffffff
-	mov al, 0
-	repne scasb
-	dec edi
-
-	movzx ecx, word[esi]
-	dec ecx
-	shr ecx, 9
-	inc ecx
-ldfs_readFunc_readLoop:
-	pushad
-	mov ecx, dword[ldfs_pwd]
-	mov ax, word[ldfs_disk]
-	mov dh, 13
-	mov bl, 2
-	int 0x40
-	popad
-
-	add edi, 508 ; next sector
-
-	mov eax, dword[edi]
-	mov dword[ldfs_pwd], eax
-	loop ldfs_readFunc_readLoop
-	clc
+	jne ldfs_findFile_loop
+ldfs_findFile_end:
 	ret
 
-ldfs_readFunc_ptr:
-	dd 0
-
-ldfs_readFunc_nextItem_PUSH:
+ldfs_findFile_nextItem_PUSH:
 	pop ecx
 	pop esi
 	pop edi
-ldfs_readFunc_nextItem:
+ldfs_findFile_nextItem:
 	add esi, 24
 
 	cmp esi, ebp
-	jae ldfs_readFunc_unexistent
+	jae ldfs_findFile_unexistent
 
 	cmp dword[esi], 0xffffffff
-	jne ldfs_readFunc_findLoop
+	jne ldfs_findFile_findLoop
 
-ldfs_readFunc_nextPage:
+ldfs_findFile_nextPage:
 	cli
 	jmp $
 
-ldfs_readFunc_unexistent:
+ldfs_findFile_unexistent:
 	stc
 	ret
-
-ldfs_pwd:
-	dd 0
-	dw 0
 
 ldfs_ctrlFunc:
 	push ecx
@@ -183,6 +186,13 @@ ldfs_ctrlFunc:
 
 	mov word[ldfs_disk], cx
 	ret
+
+ldfs_findFile_ptr:
+	dd 0
+
+ldfs_pwd:
+	dd 0
+	dw 0
 
 ldfs_mainDevType:
 	dw 0, 0

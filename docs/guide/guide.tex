@@ -1,0 +1,51 @@
+\documentclass[a4paper,12pt]{article}
+\begin{document}
+\title{Programmer's guide to ELOS7}
+\author{Dave Stropp}
+\date{\today}
+\maketitle
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Preface}
+A brief note, this book is my first book ever, and hence my first LaTeX product, excluding the few tutorials and guides I've done in a short lapse of time.
+
+I've been writing this book during the development of the operating system ELOS7 as well, and as of the writing of this paragraph, ELOS7 is 20 days old and has a few miscellaneous applications for the user.
+
+ELOS7 stands for Enhanced Lightweight Operating System 7.0, and its history began in August 2025, with ELOS1 (formerly Kasmon OS). Although it's not a project I'm particularly proud of, it marks the start of the project that eventually becomes ELOS7.
+
+Of course there are ELOS versions which I couldn't disagree more on the fact they're bad but on the other side, there are tons of iterations which helped me learn a lot, not only on OS development but on computer science as a whole
+
+\section{History}
+\subsection{ELOS1 (formerly Kasmon OS)}
+If you somehow got to be in HackerNews or the OS Development forum in around october 2025, you might have seen a post that might've caught your eye back then about some Kasmon OS. Well, if it wasn't inferable already, that was me.
+
+Ironically it wasn't a very popular post, and the few people who got to run it, got to experience a very expected triple fault. Now I can't easily answer whether that lead to nowadays' ELOS7 but you could take any past ELOS versions as small learning bumps that stacked, helped me pass through all the walls of OS development, which is pretty complex, I can't lie.
+
+
+ELOS1 was my first 32-bit OS, as its "predecesor" (It's not really part of the ELOS family), CubeOS was a 16-bit OS with a RAM filesystem and a few apps. Now if you've been into IT, or maybe even if you're a bit interested into it, you might know the term "vibe-coding", which I personally thought would work, what did innocent me expect? free code, and as every developer who has tried AI to do anything of complex level knows, this methodology never ends up going well, and I thus learn the advantages and disadvantages of AI, in a pretty harsh way.
+
+Now, ELOS1 development is not special compared to other indie operating systems, not because it was made fully in assembly, but because even before the changes that lead to the triple fault were made, it had never been stable.
+
+
+One of my most remarkable experiences with LLMs and code, was during the development of this iteration, where I thought of the driver guides as too complex for me. Therefore as a resort I tried to use AI, which after a long combination of events, lead to an unsurprisingly unstable PS/2 mouse driver which unfortunately took the project to a halt.
+I couldn't find my way out of this terrible bug so I scrapped the well over 1800 lines of code
+
+\section{Vocabulary}
+This section will just be made for the people who aren't too knowledgeable on this topic of operating systems and don't understand terminology.
+
+Note this meanings are worded by myself so that's how I understand them and hence I might be wrong in one or two words and please don't base this meaning for real-life applications.
+
+They're going to be short, so I'd recommend you look up these terms up on your favorite web browser, a dictionary (though most of these words are particularly technical) or ask a wise person who knows on the topics
+
+\begin{description}
+	\item[Vibe-coding:] Using only AI to code a subsystem or the whole product
+	\item[LLM:] Large Language Models, better known as AI, except they're two different things (all LLMs are AIs, but not all AIs are LLMs)
+	\item[Bug:] Problem with code in which a program can do something not wanted by the developer.
+	\item[PS/2:] An old port interface used for mouse and keyboard later replaced by USB
+\end{description}
+
+\end{document}

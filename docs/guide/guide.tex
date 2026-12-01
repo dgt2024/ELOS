@@ -24,7 +24,7 @@ ELOS7 stands for Enhanced Lightweight Operating System 7.0, and its history bega
 Of course there are ELOS versions which I couldn't disagree more on the fact they're bad but on the other side, there are tons of iterations which helped me learn a lot, not only on OS development but on computer science as a whole
 
 \section{History}
-\subsection{ELOS1 (formerly Kasmon OS)}
+\paragraph{ELOS1 (formerly Kasmon OS)}
 If you somehow got to be in HackerNews or the OS Development forum in around october 2025, you might have seen a post that might've caught your eye back then about some Kasmon OS. Well, if it wasn't inferable already, that was me.
 
 Ironically it wasn't a very popular post, and the few people who got to run it, got to experience a very expected triple fault. Now I can't easily answer whether that lead to nowadays' ELOS7 but you could take any past ELOS versions as small learning bumps that stacked, helped me pass through all the walls of OS development, which is pretty complex, I can't lie.
@@ -38,8 +38,8 @@ Now, ELOS1 development is not special compared to other indie operating systems,
 One of my most remarkable experiences with LLMs and code, was during the development of this iteration, where I thought of the driver guides as too complex for me. Therefore as a resort I tried to use AI, which after a long combination of events, lead to an unsurprisingly unstable PS/2 mouse driver which unfortunately took the project to a halt.
 I couldn't find my way out of this terrible bug so I scrapped the well over 1800 lines of code to now try and make a much more formalized architecture.
 
-\subsection{ELOS2}
-Whilst I planned Kasmon OS 2.0, I saw my alledgedly functional windowing system (A bunch of framebuffers) and decided to start like this. And with this, Kasmon OS 2.0 began in November 2025.
+\paragraph{ELOS2}
+Whilst I planned Kasmon OS 2.0, I saw my allegedly functional windowing system (A bunch of framebuffers) and decided to start like this. And with this, Kasmon OS 2.0 began in November 2025.
 
 During development, I made a compositing windowing system, a dynamic memory allocator and many more things that Kasmon OS 1.0 had, except on the other side, most of the features Kasmon OS 1.0 had, weren't made in 2.0.
 
@@ -48,36 +48,35 @@ During the development of this iteration, I decided to change name to the OS and
 
 Now after some time, I decided to add applications and multitasking (which Kasmon OS 1.0 crudely had) until I stumbled upon a problem of modularity, where if I added this, I'd have to basically rewrite most of the code. Therefore for the next iterations I'd try to add as much modularity as possible, introducing ELOS3.
 
-\subsection{ELOS3}
+\paragraph{ELOS3}
 ELOS3 and ELOS3.1 are, in my opinion, the versions I support the least and for its time, were the ones that lasted the least. I had just learnt Linux used a methodology where everything is a file so i tried to copy it. I took it too literally and tried to bootstrap the whole thing from just a tiny bit of code.
 
-\subsubsection{ELOS3.1}
+\paragraph{ELOS3.1}
 I somehow didn't notice the failure of ELOS3 as something to learn from, and still tried something even worse. I tried to make a small snippet of code, and tried to code everything with just ones and zeroes, which using logic, can't really go that well.
 
-\subsection{ELOS4}
+\paragraph{ELOS4}
 I learned about L4 and MINIX and decided to take a shot with it, and ended up with a microkernel in 6 days and under 1.1KB.
 Fortunately I got to the point where it had most of the previous ELOS versions' features rather well, whilst still reaching a level of modularity where I could technically pass off to any feature I wanted
 
-\subsubsection{ELOS4.1}
+\paragraph{ELOS4.1}
 I decided to launch ELOS4 as just the kernel, and began developing ELOS4.1 on top of ELOS4 kernel. I still got to brush off a few bytes here and there on the kernel, reaching just around 800 bytes and added a lot more features, drivers and applications except it didn't have an UI.
 
-\subsection{ELOS5}
+\paragraph{ELOS5}
 I noticed a lot of the memory map was really unorganized and could easily have been cleaned up, and so I did. Minimum requirements went from 5MB RAM to 1MB RAM.
 
 Until I reached the point which even I thought I couldn't get past, and using statistics, I can say most hobby operating systems don't include this in their features: paging.
 
 Now whilst I tried my best to add it, I noticed the kernel which I had developed in 6 days was not modular enough to add it and noticed paging was not something to just brush off for later, but instead needed reciprocality from the start.
 
-\subsection{ELOS6}
+\paragraph{ELOS6}
 I could say this is one of the best results from the ELOS family, that I've developed since I began OS development, not only because it joined ELOS1, ELOS2 and ELOS4 but it added paging, and is probably the most stable version I've developed since.
 
-\subsubsection{ELOS6.1}
+\paragraph{ELOS6.1}
 I could proudly say it got really far and decided to start adding optional features, which is why I changed to ELOS6.1. I added enough it even got to have an ethernet driver, notepad and many other applications that I never thought I could ever do.
 
 I now wanted to change the windowing system from being tiling, to being through a framebuffer, which unfortunately pointed to a problem of modularity and readability as the project was one file reaching to well over 3700 lines.
 
-\subsection{ELOS7}
-\label{arch}
+\paragraph{ELOS7}
 Now the latest version I've written yet until now and for the first time since the ELOS family began, I decided to study the architecture of daily, usable, operating systems such as Windows NT or Linux.
 
 I learned enough about it, I think this is the version ELOS5 could've been if it had begun with paging, and had a much better organized architecture.
@@ -95,39 +94,99 @@ As history shows, ELOS7 attempts modularity by creating an universal way of comm
 There are various types of arguments functions can take: handles, pointers, structs and other forms of data, of which the most important one are handles.
 
 \subsubsection{Handles}
-A handle is a 16-bit unsigned index in an array of data structures. Each containing data various subsystems may need.
+A handle is simply an index into an array of data structures. Each containing fields various subsystems may need. Each handle has a different use and can share value although they'll differ in meaning. There are three types of handles, and people will hate me but DVHNDLs and DDHNDLs are 0-indexed and CMHNDL are 1-indexed (CMHNDL 0 means none).
 
-\begin{description}
-	\item[CMHNDL:] Common Memory HaNDLe
-	\item[DVHNDL:] DeVice HaNDLe
-	\item[DDHNDL:] Driver Data HaNDLe
-\end{description}
-
-Each handle has a different use and can share value even if they're not the same thing.
-
-\subsubsection{CMHNDL}
+\paragraph{CMHNDL}
 A common memory handle is a handle made to point to memory addresses, even if they are MMIO. One type of CMHNDL is a PDHNDL, which stands for Program Data HaNDLe, that as the name says, consists of data that the scheduler or the program itself might use.
 
 They consist of many fields, including: flags showing the priviledge, type and usage of a range of memory; another handle pointing to a PDHNDL which shows the owner, the address it points to and statistics used for miscellaneous purposes, optimizing for more data handles and therefore, more memory.
 
 I won't get further into the data structure itself of the CMHNDL but you can easily find you way into it, in the guide's section specialized for it.
 
-\subsubsection{DVHNDL}
+\paragraph{DVHNDL}
 A device handle points to an abstraction of a software or a hardware component, callable by any entity, without requiring knowledge of the device implementation, by just using one of 8 universally callable functions: init, open, read, misc, fnsh, clos, writ and ctrl; each made for distinct functions defined by the driver
 
 Each device handle has various fields as well: the type of device, a type ID (each type has a different array), a driver that receives the data called to the device, and contact information, where in union with the type, can help know what the device actually is, from a hardware perspective (with some exceptions).
 
-\subsubsection{DDHNDL}
+\paragraph{DDHNDL}
 A driver handle is very similar to a common memory handle as well. Driver handles can't be used directly by programs, except if they're called through a device, which makes it differ from common memory.
 
 A driver does not necessarily imply the device is hardware, but instead can act as a "fake device" such as the filesystem or the kernel logging system.
 
 A device when used, calls a driver and gives it the device's contact info, and the arguments the callee added, which for all 8 functions are pointer and data.
 
-\subsection{Kernel}
+\subsection{Source Code}
 
-Now, I would personally recommend you understand and study, even briefly, the source code of the kernel before you switch to a deeper level of technical knowledge on the OS so that's why I will now explain the structure of the source code and the boot order
+Now, I would personally recommend you understand and study, even briefly, the source code of the kernel before you switch to a deeper level of technical knowledge on the OS so that's why I will now explain the structure of the source code and the boot order itself.
 
-\subsubsection{Booting}
+\subsubsection{Boot Order}
+
+\paragraph{Bootloader}
+
+On boot, like any other operating system, the bootloader is loaded and the start of the code runs in real-mode (16-bit x86). This part of the kernel is in boot/boot.asm.
+
+The bootloader starts by setting up TSC timer, display, file descriptor table and RAM blocks, respectively. The file descriptor table is in boot/data.asm, with the GDT and IDT, where the latter are descriptor tables typical of the x86 architecture itself and needed to switch to protected mode (32-bit x86).
+
+The structure of the code are set by two files, main.asm being the files pointed at by the file descriptor table and module/module.asm being the rest of the source code, specifically the filesystem data structures themselves.
+
+Next, the bootloader jumps to the main function in the kernel, where the kernel must be in the file descriptor table for it to run and is in kernel/kernel.asm.
+
+\paragraph{Kernel}
+
+The kernel then first initializes memory, sets the respective CPU flag bits, creates the first process (kproc at device/proc.asm) and runs the scheduler.
+
+Take into account the kernel never uses any driver, so at first, the scheduler is cooperative, mostly because kproc changes this to make it preemptive.
+
+\paragraph{kproc}
+
+kproc starts by using the file descriptor table to load and run the initial drivers (like filesystem, disk, output...). Then it loads config/mod.cfg, which has an array of the filenames of the drivers, separated by semicolons.
+
+Afterwards, kproc starts a shell, where there are no built-in commands, but instead runs each command as a file in the filesystem, even basic utilities.
+
+\subsubsection{Directory Tree}
+
+\begin{description}
+	\item[bin] All the binaries' code (/bin/ in the OS)
+	\item[boot] Bootloader stage of the OS
+	\item[config] Configurations of the OS (/config/ in the OS)
+	\item[device] The device subsystem of the kernel
+	\item[docs] Documentation of the OS
+	\item[driver] Drivers, more in \S\ref{driverref}
+	\item[kernel] Subsystems of the kernel, miscellaneous
+	\item[module] Filesystem structure, more in \S\ref{fsref}
+	\item[tools] Tooling needed to run/debug code
+\end{description}
+
+\subsubsection{Driver Subsystem}
+\label{driverref}
+
+Drivers are divided into various subsystems, which are by chance the same as the ones used by the type field in the DVHNDL. Each type just represents the way the contact info is seen. There are 255 possible types but only 2 are used:
+
+\paragraph{Common}
+The common type is miscellaneous and used mainly for software abstractions of software systems, an example can be the 'out' driver, which only represents the VGA output.
+
+The contact info for this type of device is simply a string.
+
+\paragraph{PCI}
+The PCI type is used, as the name says, by PCI devices. The contact info is the BDF of the device in the same syntax as the configuration space access mechanism \#1. If you don't know what this register is, check out the osdev.org wiki on PCI, there will be a table on it
+
+\subsubsection{Modules}
+\label{fsref}
+
+Contains many folders in the same way drivers orders them, by type. The organization of these types can be found in \S\ref{driverref} and they're mapped to the filesystem's /mod/
+
+There's also a module.asm which simply assembles the structure of the rest of the filesystem. Note the structure of the ELOS7 filesystem will not be explained here. The structure of the filesystem in order is:
+
+\paragraph{/}
+The root directory, with 3 folders: config, bin and mod
+
+\paragraph{/config/}
+The configurations directory with one file: mod.cfg, which simply has a list of the driver filenames (all inside /mod/) separated by semicolons.
+
+\paragraph{/bin/}
+The binary directory has various files with all the binaries that the user can call through the shell
+
+\paragraph{/mod/}
+The module directory is a folder with all the drivers /config/mod.cfg points to. Note it's optional for the drivers pointed at by the configuration file to be here, and its optional for all the files here to be drivers themselves.
 
 \end{document}

@@ -2,3 +2,5 @@
 *.img
 tmp/*
 file
+docs/guide/guide.aux
+docs/guide/guide.toc

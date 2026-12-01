@@ -63,7 +63,7 @@ __cat_notreal:
 	int 0x43
 
 __cat_err:
-	db 10, "cat: error: file not found", 10
+	db "cat: error: file not found", 10
 __cat_err_end:
 
 __cat_div:

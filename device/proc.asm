@@ -27,6 +27,18 @@ kernelProcMain_initLoop:
 	mov bl, 6
 	int 0x42
 
+	mov eax, "KMSG"
+	mov dh, 2
+	int 0x42
+
+	mov ax, dx ; destination: PCI
+
+	; print string2 on OUT
+	mov cx, 2
+	mov dh, 1
+	mov bl, 7
+	int 0x42
+
 	mov eax, "OUT "
 	mov dh, 2
 	int 0x42
@@ -247,6 +259,15 @@ shellLoop_run:
 
 	mov dh, 1
 	int 0x43
+
+	mov byte[shellStr], ch
+
+	mov edi, shellStr
+	mov ecx, 1
+	mov ax, word[shellDevice]
+	mov dh, 1
+	mov bl, 6
+	int 0x42
 
 shellLoop_wait:
 	sti

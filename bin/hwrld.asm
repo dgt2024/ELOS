@@ -13,5 +13,5 @@ __hwrld_main:
 	mov dh, 3
 	int 0x43
 __hwrld_msg:
-	db 10, "Hello, World!"
+	db "Hello, World!"
 __hwrld_msg_end:

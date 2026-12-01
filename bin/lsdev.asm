@@ -4,6 +4,13 @@ __lsdev_main:
 	int 0x42
 	mov word[__lsdev_out], dx
 
+	mov ax, dx
+	mov edi, __lsdev_msg
+	mov ecx, __lsdev_msg_end - __lsdev_msg
+	mov dh, 1
+	mov bl, 6
+	int 0x42
+
 	mov esi, 0x100000
 	mov ecx, 0x10000
 
@@ -12,9 +19,6 @@ __lsdev_loop:
 	push ecx
 	cmp byte[esi], 0
 	je __lsdev_next
-
-	cmp esi, 0x180000
-	jae __lsdev_debug
 
 	cmp byte[esi+1], 0
 	je __lsdev_common
@@ -31,10 +35,6 @@ __lsdev_next:
 	mov dh, 3
 	int 0x43
 
-__lsdev_debug:
-	cli
-	jmp $
-
 __lsdev_common:
 	mov eax, dword[esi+4]
 	mov dword[__lsdev_commonMsg_data], eax	
@@ -50,9 +50,6 @@ __lsdev_common:
 __lsdev_pci:
 	mov al, byte[esi+6]
 	and al, 0x7f
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 24
 
 	mov ecx, 2
@@ -62,9 +59,6 @@ __lsdev_pci:
 	mov al, byte[esi+5]
 	and al, 0xf8
 	shr al, 3
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 24
 
 	inc edi
@@ -73,9 +67,6 @@ __lsdev_pci:
 
 	mov al, byte[esi+5]
 	and al, 0x07
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 28
 
 	inc edi
@@ -116,16 +107,21 @@ __lsdev_intToStr_letter:
 
 ; each device:
 ; | Type   | Description |
+__lsdev_msg:
+	db " | Type   | Description | ", 10
+	db " |--------|-------------| "
+__lsdev_msg_end:
+
 __lsdev_commonMsg:
 	db 10, " | Common | "
 __lsdev_commonMsg_data:
-	db "xxxx    | "
+	db "xxxx        | "
 __lsdev_commonMsg_end:
 
 __lsdev_pciMsg:
 	db 10, " | PCI    | "
 __lsdev_pciMsg_data:
-	db "xx.xx.x | "
+	db "xx:xx.x     | "
 __lsdev_pciMsg_end:
 
 __lsdev_out:

@@ -74,7 +74,7 @@ __ls_notreal:
 	int 0x43
 
 __ls_err:
-	db 10, "ls: error: file not found", 10
+	db "ls: error: file not found", 10
 __ls_err_end:
 
 __ls_div:

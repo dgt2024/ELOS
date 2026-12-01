@@ -1,4 +1,15 @@
 __lspci_main:
+	mov eax, "OUT "
+	mov dh, 2
+	int 0x42
+	mov ax, dx
+
+	mov edi, __lspci_initstr
+	mov ecx, __lspci_initstr_end - __lspci_initstr
+	mov dh, 1
+	mov bl, 6
+	int 0x42
+
 	mov eax, "WRAP"
 	mov dh, 2
 	int 0x42
@@ -23,9 +34,6 @@ __lspci_printLoop:
 
 	mov al, byte[__lspci_structRead+3]
 	and al, 0x7f
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 24
 
 	mov ecx, 2
@@ -35,9 +43,6 @@ __lspci_printLoop:
 	mov al, byte[__lspci_structRead+2]
 	and al, 0xf8
 	shr al, 3
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 24
 
 	inc edi
@@ -46,9 +51,6 @@ __lspci_printLoop:
 
 	mov al, byte[__lspci_structRead+2]
 	and al, 0x07
-	aam
-	shl ah, 4
-	or al, ah
 	shl eax, 28
 
 	inc edi
@@ -122,12 +124,17 @@ __lspci_intToStr_letter:
 	loop __lspci_intToStr
 	ret
 
+__lspci_initstr:
+	db " | BDF     | Vendor:Device | ", 10
+	db " |---------|---------------| "
+__lspci_initstr_end:
+
 __lspci_str:
 	db 10, " | "
 __lspci_str_value:
-	db "xx.xx.x | "
+	db "xx:xx.x | "
 __lspci_str_data:
-	db "XXXX:XXXX | "
+	db "XXXX:XXXX     | "
 __lspci_str_end:
 
 __lspci_wrapStructRead:

@@ -19,6 +19,42 @@ __lspci_printLoop:
 	mov eax, dword[edi]
 	mov dword[__lspci_structRead+1], eax
 
+	mov edi, __lspci_str_value
+
+	mov al, byte[__lspci_structRead+3]
+	and al, 0x7f
+	aam
+	shl ah, 4
+	or al, ah
+	shl eax, 24
+
+	mov ecx, 2
+	mov edi,  __lspci_str_value
+	call  __lspci_intToStr
+
+	mov al, byte[__lspci_structRead+2]
+	and al, 0xf8
+	shr al, 3
+	aam
+	shl ah, 4
+	or al, ah
+	shl eax, 24
+
+	inc edi
+	mov ecx, 2
+	call  __lspci_intToStr
+
+	mov al, byte[__lspci_structRead+2]
+	and al, 0x07
+	aam
+	shl ah, 4
+	or al, ah
+	shl eax, 28
+
+	inc edi
+	mov ecx, 1
+	call __lspci_intToStr
+
 	mov eax, "WRAP"
 	mov dh, 2
 	int 0x42
@@ -34,7 +70,7 @@ __lspci_printLoop:
 	mov eax, dword[__lspci_structRead]
 	rol eax, 16
 
-	mov edi, __lspci_str+1
+	mov edi, __lspci_str_data
 	mov ecx, 4
 	call __lspci_intToStr
 
@@ -87,7 +123,11 @@ __lspci_intToStr_letter:
 	ret
 
 __lspci_str:
-	db 10, "XXXX:XXXX"
+	db 10, " | "
+__lspci_str_value:
+	db "xx.xx.x | "
+__lspci_str_data:
+	db "XXXX:XXXX | "
 __lspci_str_end:
 
 __lspci_wrapStructRead:

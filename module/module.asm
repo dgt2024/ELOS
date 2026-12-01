@@ -131,6 +131,14 @@ __stat_name:
 	db "stat"
 times 16 - ($ - __stat_name) db 0
 
+	dw __lsdev_end - __lsdev
+	db 01010011b
+	db 8
+	dd _LSECTOR+11
+__lsdev_name:
+	db "lsdev"
+times 16 - ($ - __lsdev_name) db 0
+
 __bin_end:
 times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /mod/
 __mod:
@@ -152,7 +160,7 @@ times 14 db 0
 	dw __pit_end - __pit
 	db 01010011b
 	db 8
-	dd _LSECTOR+11
+	dd _LSECTOR+12
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -160,7 +168,7 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 8
-	dd _LSECTOR+12
+	dd _LSECTOR+13
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
@@ -168,7 +176,7 @@ times 16 - ($ - __ps2_name) db 0
 	dw __wrap_end - __wrap
 	db 01010011b
 	db 8
-	dd _LSECTOR+13
+	dd _LSECTOR+14
 __wrap_name:
 	db "wrap.sys"
 times 16 - ($ - __wrap_name) db 0
@@ -216,12 +224,19 @@ __lspci:
 __lspci_end:
 
 
-times 512 - ($ - $$) db 0				; _LSECTOR+10 /bin/lspci
+times 512 - ($ - $$) db 0				; _LSECTOR+10 /bin/stat
 
 section .binary.stat vstart=0x40002000
 __stat:
 %include "bin/stat.asm"
 __stat_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+10 /bin/lsdev
+
+section .binary.lsdev vstart=0x40002000
+__lsdev:
+%include "bin/lsdev.asm"
+__lsdev_end:
 
 times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/pit.sys
 

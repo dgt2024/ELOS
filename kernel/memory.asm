@@ -118,6 +118,16 @@ initializeMemory_bitloop:
 	mov al, 0
 	rep stosb
 
+	mov ecx, 0xc0000
+	mov edi, 0x100000
+	mov al, 0
+	rep stosb
+
+	mov ecx, 0x20000
+	mov edi, 0x1e0000
+	mov al, 0
+	rep stosb
+
 	mov dword[0x608], 0 ; TID
 	mov dword[0x60c], 0 ; alloc memory
 	ret

@@ -16,11 +16,11 @@ times 504 - ($ - $$) db 0
 %include "kernel/scheduler.asm"
 %include "kernel/interrupt.asm"
 %include "kernel/notification.asm"
-%include "kernel/user/prvldg0.asm"
-%include "kernel/user/prvldg1.asm"
-%include "kernel/user/nonprvldg.asm"
+%include "syscall/syscall.asm"
+%include "syscall/prvldg0.asm"
+%include "syscall/prvldg1.asm"
+%include "syscall/nonprvldg.asm"
 %include "driver/driver.asm"
-%include "driver/syscall.asm"
 %include "device/device.asm"
 times 512 * 8 - ($ - $$) db 0
 section .program vstart=0x40002000

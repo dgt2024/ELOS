@@ -132,7 +132,7 @@ listCSVLoop:
 	sti
 
 	mov al, 0
-	mov dh, 22
+	mov dh, 23
 	int 0x40
 
 	mov dword[kprtlibAddr], edx
@@ -154,8 +154,9 @@ listCSVLoop:
 	rep movsb
 
 	mov dh, 0
+	mov esi, shellFilename
+	mov ecx, shellFilename_end - shellFilename
 	call dword[kprtlibAddr]
-
 	cli
 	jmp $
 
@@ -193,6 +194,10 @@ bootStr_end:
 
 kprtlibAddr:
 	dd 0
+
+shellFilename:
+	db "bin/shell", 0
+shellFilename_end:
 
 kprtlibFilename:
 	db "lib/kprt.lib", 0

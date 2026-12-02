@@ -42,6 +42,7 @@ giveContainer_error:
 	ret
 
 mapContainer:
+	movzx ebx, bx
 	mov ebp, dword[ebx*8+0x1fffc]
 	and bp, 0xf000
 	or bp, 0x0005

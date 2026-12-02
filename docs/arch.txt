@@ -128,11 +128,10 @@ All functions receive a pointer and size as arguments
 0x020: idrv  = initializes driver itself : NOT A POINTER
 0xffc: DDHNDL
 
-int 0x41 Updates Page at EDX
-INT 0x31 Updates IDT
-INT 0x32 Updates CR3 (All pages)
-INT 0x33 Yields Scheduler
-int 0x40 Driver ABI
+INT 0x00-0x20 Exception
+INT 0x20-0x2f IRQ
+INT 0x30 Reserved
+INT 0x40 Driver ABI
 	DH=0;	pageAllocate
 	DH=1;	pageFree
 	DH=2;	registerContainer
@@ -155,14 +154,7 @@ int 0x40 Driver ABI
 	DH=19;	registerInterrupt
 	DH=20;	sendNotification
 	DH=21;	readNotification
-int 0x42 Priviledged ABI
-	DH=0;	loadDriver
-	DH=1;	runDevice
-	DH=2;	searchDevice
-	DH=3;	getRawAddress
-	DH=4;	userAllocate
-	DH=5;	readNotification
-	DH=6;	createProcedure
+	DH=22;	userAllocate
 
 **PCI init structure**
 

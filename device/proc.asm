@@ -8,8 +8,8 @@ kernelProcMain_initLoop:
 	mov bl, byte[esi+2]
 
 	push esi
-	mov dh, 0
-	int 0x42
+	mov dh, 17
+	int 0x40
 	pop esi
 
 	add esi, 3
@@ -23,48 +23,48 @@ kernelProcMain_initLoop:
 	mov edi, str
 	mov ecx, str_end-str
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 1
+	mov dh, 13
 	mov bl, 6
-	int 0x42
+	int 0x40
 
 	mov eax, "KMSG"
-	mov dh, 2
-	int 0x42
+	mov dh, 14
+	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	; print string2 on OUT
 	mov cx, 2
-	mov dh, 1
+	mov dh, 13
 	mov bl, 7
-	int 0x42
+	int 0x40
 
 	mov eax, "OUT "
-	mov dh, 2
-	int 0x42
+	mov dh, 14
+	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	; print string2 on OUT
 	mov edi, bootStr
 	mov ecx, bootStr_end - bootStr
-	mov dh, 1
+	mov dh, 13
 	mov bl, 6
-	int 0x42
+	int 0x40
 
 	; read mod/ldfs
 	mov eax, "LDFS"
-	mov dh, 2
-	int 0x42
+	mov dh, 14
+	int 0x40
 
 	mov ax, dx
 
 	push eax
 	mov edi, listCSVFilename
 	mov ecx, listCSVFilename_end - listCSVFilename
-	mov dh, 1
+	mov dh, 13
 	mov bl, 2
-	int 0x42
+	int 0x40
 	pop eax
 
 	mov edi, listCSVFilename_end
@@ -79,8 +79,8 @@ listCSVLoop:
 	dec edi
 	mov eax, edi ; here should be the address of the driver
 
-	mov dh, 3
-	int 0x42
+	mov dh, 18
+	int 0x40
 
 	mov ebp, edx
 
@@ -102,9 +102,9 @@ listCSVLoop:
 
 	not ecx ; get size of filename
 
-	mov dh, 1
+	mov dh, 13
 	mov bl, 2
-	int 0x42
+	int 0x40
 
 	pop ebp
 
@@ -116,8 +116,8 @@ listCSVLoop:
 
 	push eax
 	push edi
-	mov dh, 0
-	int 0x42
+	mov dh, 17
+	int 0x40
 	pop edi
 	pop eax
 
@@ -132,172 +132,32 @@ listCSVLoop:
 	sti
 
 	mov al, 0
-	mov dh, 7
-	int 0x42
+	mov dh, 22
+	int 0x40
 
-	mov word[shellShare], dx
-
-	mov eax, "OUT "
-	mov dh, 2
-	int 0x42
-
-	mov word[shellDevice], dx ; destination: OUT
-
-shellLoop_main:
-	mov edi, 0x40003000
-	mov ecx, 0x1000
-	mov al, 0
-	rep stosb
-
-	mov edi, shell
-	mov ecx, shell_end - shell
-	mov ax, word[shellDevice]
-	mov dh, 1
-	mov bl, 6
-	int 0x42
-
-	mov edi, 0x40003000
-
-shellLoop:
-	sti
-	mov dh, 0
-	int 0x43
-	push edi
-	mov dh, 5
-	int 0x42
-	pop edi
-
-	cmp bl, 0x10
-	je shellLoop_keyDown
-	jmp shellLoop
-
-shellLoop_keyDown:
-	cmp ch, 0x0a
-	je shellLoop_run
-
-	cmp ch, 0
-	je shellLoop_noWrite
-
-	cmp ch, 0x08
-	jne shellLoop_noBackspace
-
-	cmp edi, 0x40003000
-	jbe shellLoop
-
-	dec edi
-	mov byte[edi], 0
-
-	jmp shellLoop_noWrite
-
-shellLoop_noBackspace:
-
-	mov byte[edi], ch
-	inc edi
-
-shellLoop_noWrite:
-
-	mov byte[shellStr], ch
-
-	push edi
-	mov edi, shellStr
-	mov ecx, 1
-	mov ax, word[shellDevice]
-	mov dh, 1
-	mov bl, 6
-	int 0x42
-	pop edi
-	jmp shellLoop
-
-shellLoop_run:
-	mov byte[edi], ' '
-	lea eax, [edi-0x40003000]
-	mov word[shellStrSize], ax
-
-	push edi
-
-	mov edi, 0x40003000
-	mov al, ' '
-	mov ecx, 0xffffffff
-	repne scasb
-
-	mov byte[edi-1], ';'
-
-	not ecx
-	push ecx
+	mov dword[kprtlibAddr], edx
 
 	mov eax, "LDFS"
-	mov dh, 2
-	int 0x42
+	mov dh, 14
+	int 0x40
 
+	mov edi, kprtlibFilename
+	mov ecx, kprtlibFilename_end - kprtlibFilename
 	mov ax, dx
-
-	pop ecx
-
-	mov edi, 0x40003000
-	mov dh, 1
+	mov dh, 13
 	mov bl, 2
-	int 0x42
-	jc shellLoop_runError
+	int 0x40
 
-	mov al, 0
-	mov dh, 4
-	int 0x42
-
-	pop esi ; pointer to code
-
-	push edx
-
-	inc esi
+	mov edi, dword[kprtlibAddr]
+	mov esi, kprtlibFilename_end
 	mov ecx, 0x200
 	rep movsb
 
-	pop eax
-
-	movzx ecx, word[shellStrSize]
-	mov esi, 0x40003000
-	mov bl, 0xdf
-
-	mov dh, 1
-	int 0x43
-
-	mov byte[shellStr], ch
-
-	mov edi, shellStr
-	mov ecx, 1
-	mov ax, word[shellDevice]
-	mov dh, 1
-	mov bl, 6
-	int 0x42
-
-shellLoop_wait:
-	sti
 	mov dh, 0
-	int 0x43
+	call dword[kprtlibAddr]
 
-	mov dh, 5
-	int 0x42
-
-	cmp bl, 0x03
-	je shellLoop_main
-	jmp shellLoop_wait
-
-shellLoop_runError:
-	mov edi, shellError
-	mov ecx, shellError_end - shellError
-	mov ax, word[shellDevice]
-	mov dh, 1
-	mov bl, 6
-	int 0x42
-	jmp shellLoop_main
-
-shellDevice:
-	dw 0
-
-shellShare:
-	dw 0
-
-shellStrSize:
-	dw 0
+	cli
+	jmp $
 
 intToStr:
 	rol eax, 4
@@ -323,17 +183,6 @@ intToStr_letter:
 	loop intToStr
 	ret
 
-shell:
-	db 10, "$> "
-shell_end:
-
-shellError:
-	db 10, "kproc: error: file not found", 10, 0
-shellError_end:
-
-shellStr:
-	db 0
-
 str:
 	db "FDT Initialized", 10
 str_end:
@@ -341,6 +190,14 @@ str_end:
 bootStr:
 	db "Booting up ELOS7...", 10
 bootStr_end:
+
+kprtlibAddr:
+	dd 0
+
+kprtlibFilename:
+	db "lib/kprt.lib", 0
+kprtlibFilename_end:
+	db 0
 
 listCSVFilename:
 	db "config/mod.cfg", 0

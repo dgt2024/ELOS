@@ -31,9 +31,12 @@ kernelABIDriver:
 	mov byte[0x200033], dh ; last syscall function
 	inc word[0x200036] ; syscall count
 kernelABIDriver_notproc:
-
 	movzx edx, dh
+	pushad
 	call dword[kernelABIDriver_lookup+edx*4]
+	mov dword[esp+20], edx
+	mov dword[esp+24], ecx
+	popad
 	pushfd
 	pop dword[esp+8]
 	iretd
@@ -69,9 +72,9 @@ kernelABIDriverR0:
 
 	cmp word[0x612], 0
 	je kernelABIDriverR0_notproc
-	mov byte[0x200032], 0x41 ; last syscall #
-	mov byte[0x200033], dh ; last syscall function
-	inc word[0x200036] ; syscall count
+	;mov byte[0x200032], 0x41 ; last syscall #
+	;mov byte[0x200033], dh ; last syscall function
+	;inc word[0x200036] ; syscall count
 kernelABIDriverR0_notproc:
 
 	movzx edx, dh

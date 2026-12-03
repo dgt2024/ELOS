@@ -16,7 +16,7 @@ runDevice:
 
 runDevice_driverAddr:
 
-	test byte[esp+15], 0x80
+	test byte[esp+15+32], 0x80
 	jz runDevice_driverCall
 
 	push eax ; save eax (ops will ocurr)
@@ -46,7 +46,7 @@ runDevice_driverCall:
 
 	pushf
 
-	test byte[esp+19], 0x80
+	test byte[esp+19+32], 0x80
 	jz runDevice_driverCallReturn
 
 	mov eax, dword[0x200078]

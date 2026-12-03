@@ -7,10 +7,8 @@ kernelProcMain_initLoop:
 	shl eax, 4
 	mov bl, byte[esi+2]
 
-	push esi
 	mov dh, 17
 	int 0x40
-	pop esi
 
 	add esi, 3
 	cmp esi, fileDescriptorTable_end
@@ -25,18 +23,6 @@ kernelProcMain_initLoop:
 	mov ax, 0 ; linux' /dev/ttyS0
 	mov dh, 13
 	mov bl, 6
-	int 0x40
-
-	mov eax, "KMSG"
-	mov dh, 14
-	int 0x40
-
-	mov ax, dx ; destination: PCI
-
-	; print string2 on OUT
-	mov cx, 2
-	mov dh, 13
-	mov bl, 7
 	int 0x40
 
 	mov eax, "OUT "
@@ -59,13 +45,11 @@ kernelProcMain_initLoop:
 
 	mov ax, dx
 
-	push eax
 	mov edi, listCSVFilename
 	mov ecx, listCSVFilename_end - listCSVFilename
 	mov dh, 13
 	mov bl, 2
 	int 0x40
-	pop eax
 
 	mov edi, listCSVFilename_end
 listCSVLoop:
@@ -98,15 +82,11 @@ listCSVLoop:
 	mov edi, dword[esp]
 	mov eax, dword[esp+4]
 
-	push ebp ; save address
-
 	not ecx ; get size of filename
 
 	mov dh, 13
 	mov bl, 2
 	int 0x40
-
-	pop ebp
 
 	pop edi
 	pop eax
@@ -114,12 +94,8 @@ listCSVLoop:
 	mov eax, ebp
 	mov bl, 1
 
-	push eax
-	push edi
 	mov dh, 17
 	int 0x40
-	pop edi
-	pop eax
 
 	mov ecx, 0xffffffff
 	mov al, ';'
@@ -130,6 +106,18 @@ listCSVLoop:
 	cmp byte[edi+1], 0
 	jne listCSVLoop
 	sti
+
+	mov eax, "KMSG"
+	mov dh, 14
+	int 0x40
+
+	mov ax, dx ; destination: PCI
+
+	; print string2 on OUT
+	mov cx, 2
+	mov dh, 13
+	mov bl, 7
+	int 0x40
 
 	mov al, 0
 	mov dh, 23
@@ -154,7 +142,7 @@ listCSVLoop:
 	rep movsb
 
 	mov dh, 0
-	mov esi, shellFilename
+	mov edi, shellFilename
 	mov ecx, shellFilename_end - shellFilename
 	call dword[kprtlibAddr]
 	cli
@@ -196,7 +184,7 @@ kprtlibAddr:
 	dd 0
 
 shellFilename:
-	db "bin/shell", 0
+	db "bin/shell.app", 0
 shellFilename_end:
 
 kprtlibFilename:
@@ -207,3 +195,4 @@ kprtlibFilename_end:
 listCSVFilename:
 	db "config/mod.cfg", 0
 listCSVFilename_end:
+	db 0

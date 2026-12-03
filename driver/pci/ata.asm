@@ -113,8 +113,9 @@ ata_initFunc_nativeSecondary:
 	mov al, 2
 	out dx, al
 
-	pop edx
-	mov ax, dx ; delete dummy
+	pop eax
+
+	; delete dummy
 	mov dh, 16
 	int 0x40
 

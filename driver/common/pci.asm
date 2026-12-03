@@ -33,7 +33,8 @@ pci_readFunc_reg:
 	ret
 
 pci_initFunc:
-	pushad
+	push edi
+
 	movzx esi, word[edi+1]
 	lea esi, [0x100004+esi*8]
 	mov edi, pci_devInitMessage_str
@@ -46,7 +47,8 @@ pci_initFunc:
 	mov dh, 13
 	mov bl, 6
 	int 0x40
-	popad
+	
+	pop edi
 
 	mov ebx, 0x80000000
 	mov ecx, 0x10000
@@ -122,7 +124,8 @@ pci_initFunc_typeloopiterate:
 	ret
 
 pci_initFunc_finish:
-	pushad
+	push edi
+
 	movzx esi, word[edi+1]
 	lea esi, [0x100004+esi*8]
 	mov edi, pci_devEndMessage_str
@@ -135,7 +138,8 @@ pci_initFunc_finish:
 	mov dh, 13
 	mov bl, 6
 	int 0x40
-	popad
+
+	pop edi
 
 	mov ecx, ebx
 	mov ax, word[edi+1] ; PCI device waiting
@@ -145,13 +149,17 @@ pci_initFunc_finish:
 	ret
 
 pci_initFunc_found:
-	pushad
+	push edi
+	push ecx
+
 	mov ecx, ebx
 	mov ax, word[edi+1] ; PCI device waiting
 	mov dh, 13
 	mov bl, 0
 	int 0x40
-	popad
+
+	pop ecx
+	pop edi
 	jmp pci_initFunc_typeloopiterate
 
 pci_readPort:

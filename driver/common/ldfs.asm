@@ -22,13 +22,15 @@ ldfs_readFunc:
 	shr ecx, 9
 	inc ecx
 ldfs_findFile_readLoop:
-	pushad
+	push ecx
+
 	mov ecx, dword[ldfs_pwd]
 	mov ax, word[ldfs_disk]
 	mov dh, 13
 	mov bl, 2
 	int 0x40
-	popad
+
+	pop ecx
 
 	add edi, 508 ; next sector
 
@@ -54,14 +56,18 @@ ldfs_findFile:
 	mov bl, 0x80
 
 ldfs_findFile_loop:
-	pushad
+	push edi
+	push ecx
+
 	mov edi, ldfs_free
 	mov ecx, dword[ldfs_pwd]
 	mov ax, word[ldfs_disk]
 	mov dh, 13
 	mov bl, 2
 	int 0x40
-	popad
+
+	pop ecx
+	pop edi
 
 	mov esi, ldfs_free
 

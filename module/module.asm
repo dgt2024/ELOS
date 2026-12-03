@@ -80,7 +80,7 @@ __lib:
 	dw __lib_end - __lib
 	db 01010000b
 	db 0
-	dd _LSECTOR+4
+	dd _LSECTOR+2
 	db "."
 times 15 db 0
 
@@ -117,69 +117,21 @@ times 15 db 0
 	db ".."
 times 14 db 0
 
-	dw __hwrld_end - __hwrld
+	dw __shellcode_end - __shellcode
 	db 01010011b
 	db 0
 	dd _LSECTOR+7
-__hwrld_name:
-	db "hwrld"
-times 16 - ($ - __hwrld_name) db 0
+__shellcode_name:
+	db "shell-code"
+times 16 - ($ - __shellcode_name) db 0
 
-	dw __echo_end - __echo
+	dw __shellapp_end - __shellapp
 	db 01010011b
 	db 0
 	dd _LSECTOR+8
-__echo_name:
-	db "echo"
-times 16 - ($ - __echo_name) db 0
-
-	dw __ls_end - __ls
-	db 01010011b
-	db 0
-	dd _LSECTOR+9
-__ls_name:
-	db "ls"
-times 16 - ($ - __ls_name) db 0
-
-	dw __cat_end - __cat
-	db 01010011b
-	db 0
-	dd _LSECTOR+10
-__cat_name:
-	db "cat"
-times 16 - ($ - __cat_name) db 0
-
-	dw __lspci_end - __lspci
-	db 01010011b
-	db 0
-	dd _LSECTOR+11
-__lspci_name:
-	db "lspci"
-times 16 - ($ - __lspci_name) db 0
-
-	dw __stat_end - __stat
-	db 01010011b
-	db 0
-	dd _LSECTOR+12
-__stat_name:
-	db "stat"
-times 16 - ($ - __stat_name) db 0
-
-	dw __lsdev_end - __lsdev
-	db 01010011b
-	db 0
-	dd _LSECTOR+13
-__lsdev_name:
-	db "lsdev"
-times 16 - ($ - __lsdev_name) db 0
-
-	dw __dmesg_end - __dmesg
-	db 01010011b
-	db 0
-	dd _LSECTOR+14
-__dmesg_name:
-	db "dmesg"
-times 16 - ($ - __dmesg_name) db 0
+__shellapp_name:
+	db "shell.app"
+times 16 - ($ - __shellapp_name) db 0
 
 __bin_end:
 times 512*4 - ($ - $$) db 0				; _LSECTOR+4 /mod/
@@ -202,7 +154,7 @@ times 14 db 0
 	dw __uart_end - __uart
 	db 01010011b
 	db 0
-	dd _LSECTOR+15
+	dd _LSECTOR+9
 __uart_name:
 	db "uart.sys"
 times 16 - ($ - __uart_name) db 0
@@ -210,7 +162,7 @@ times 16 - ($ - __uart_name) db 0
 	dw __pit_end - __pit
 	db 01010011b
 	db 0
-	dd _LSECTOR+16
+	dd _LSECTOR+10
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -218,7 +170,7 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 0
-	dd _LSECTOR+17
+	dd _LSECTOR+11
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
@@ -226,7 +178,7 @@ times 16 - ($ - __ps2_name) db 0
 	dw __wrap_end - __wrap
 	db 01010011b
 	db 0
-	dd _LSECTOR+18
+	dd _LSECTOR+12
 __wrap_name:
 	db "wrap.sys"
 times 16 - ($ - __wrap_name) db 0
@@ -238,91 +190,48 @@ __modcfg:
 incbin "config/mod.cfg"
 __modcfg_end:
 
-times 512*6 - ($ - $$) db 0				; _LSECTOR+8 /lib/kprt
+times 512*6 - ($ - $$) db 0				; _LSECTOR+6 /lib/kprt
 
+section .lib.kprt vstart=0
 __kprtlib:
 %include "lib/kprt.asm"
 __kprtlib_end:
 
-times 512*7 - ($ - $$) db 0				; _LSECTOR+7 /bin/hwrld
+times 512 - ($ - $$) db 0				; _LSECTOR+7 /bin/shell
 
-section .binary.hwrld vstart=0x40002000
-__hwrld:
-%include "bin/hwrld.asm"
-__hwrld_end:
+section .bin.code vstart=0x40002000
+__shellcode:
+%include "staging/shell.asm"
+__shellcode_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/echo
+times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/shell
 
-section .binary.echo vstart=0x40002000
-__echo:
-%include "bin/echo.asm"
-__echo_end:
+__shellapp:
+incbin "staging/shell.app"
+__shellapp_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+9 /bin/ls
-
-section .binary.ls vstart=0x40002000
-__ls:
-%include "bin/ls.asm"
-__ls_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+10 /bin/cat
-
-section .binary.cat vstart=0x40002000
-__cat:
-%include "bin/cat.asm"
-__cat_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+11 /bin/lspci
-
-section .binary.lspci vstart=0x40002000
-__lspci:
-%include "bin/lspci.asm"
-__lspci_end:
-
-
-times 512 - ($ - $$) db 0				; _LSECTOR+12 /bin/stat
-
-section .binary.stat vstart=0x40002000
-__stat:
-%include "bin/stat.asm"
-__stat_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+13 /bin/lsdev
-
-section .binary.lsdev vstart=0x40002000
-__lsdev:
-%include "bin/lsdev.asm"
-__lsdev_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+14 /bin/lsdev
-
-section .binary.dmesg vstart=0x40002000
-__dmesg:
-%include "bin/dmesg.asm"
-__dmesg_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+15 /mod/uart.sys
+times 512*2 - ($ - $$) db 0				; _LSECTOR+9 /mod/uart.sys
 
 section .driver.uart vstart=0x80000000
 __uart:
 %include "module/common/uart.asm"
 __uart_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+16 /mod/pit.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+10 /mod/pit.sys
 
 section .driver.pit vstart=0x80000000
 __pit:
 %include "module/common/pit.asm"
 __pit_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+17 /mod/ps2.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+11 /mod/ps2.sys
 
 section .driver.ps2 vstart=0x80000000
 __ps2:
 %include "module/common/ps2.asm"
 __ps2_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+18 /mod/wrap.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+12 /mod/wrap.sys
 
 section .driver.wrap vstart=0x80000000
 __wrap:

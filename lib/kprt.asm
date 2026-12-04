@@ -60,6 +60,7 @@ kprt_exec:
 	mov al, 0
 	mov ecx, 0xffffffff
 	repne scasb
+	inc edi
 
 	push edi
 	mov al, 0
@@ -92,6 +93,9 @@ kprt_exec:
 
 	pop edi
 
+	mov eax, edx
+	call kprt_findContainer
+
 	cli
 	jmp $
 
@@ -99,6 +103,9 @@ kprt_fs:
 	dw 0
 	;ESI=FILENAME w/ ARGS,ECX=SIZE
 	;ESI=NAME,AX=CODE CMHNDL,BL=FLAGS,ECX=NAMESIZE,DX=DESC -> DX=PDHNDL
+
+kprt_execHndl:
+	dw 0
 
 kprt_ptr:
 	dd 0

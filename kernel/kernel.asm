@@ -34,6 +34,9 @@ main:
 
 	call initializeMemory
 
+	; set IRQ=0
+	or byte[0x6ff], 0x02
+
 	; Start PID=0
 	mov edi, 0x9000
 	mov ax, 0x0004
@@ -63,10 +66,8 @@ main:
 	mov ecx, 0xc0000080 ; IA32_EFER
 	rdmsr
 	or ax, 0x800
-	wrmsr
+	wrmsr	
 main_noNX:
-
-	or byte[0x6ff], 0x02
 
 	; Run procedures
 	jmp startScheduler

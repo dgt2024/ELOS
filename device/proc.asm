@@ -145,6 +145,8 @@ listCSVLoop:
 	mov edi, shellFilename
 	mov ecx, shellFilename_end - shellFilename
 	call dword[kprtlibAddr]
+
+	mov word[0x704], dx
 	sti
 	jmp $
 

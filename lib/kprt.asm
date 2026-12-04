@@ -67,12 +67,12 @@ kprt_exec:
 
 	lea edi, [ebp+kprt_data]
 
-kprt_exec_loop:
-	push edi
-
 	mov al, 0
 	mov ecx, 0xffffffff
 	repne scasb
+
+kprt_exec_loop:
+	push edi
 
 	push edi
 	mov al, 0
@@ -117,16 +117,24 @@ kprt_exec_loop:
 	push edi
 
 	mov ax, dx
-	mov word[ebp+kprt_execHndl], dx
 
 	mov bl, 0xc0
 	mov dh, 5
 	int 0x40
+
+	mov word[ebp+kprt_execHndl], dx
 	jmp kprt_exec_iterate
 
 kprt_exec_notCode:
-	cli
-	jmp $
+	mov ax, dx
+	mov bx, word[ebp+kprt_execHndl]
+
+	mov dh, 7
+	int 0x40
+
+	mov dh, 8
+	int 0x40
+	jmp kprt_exec_iterate
 
 kprt_exec_iterate:
 	pop edi
@@ -159,6 +167,8 @@ kprt_findContainer_loop:
 
 	add edi, 8
 	loop kprt_findContainer_loop
+
+	mov dx, word[ebp+kprt_execHndl]
 	stc
 	ret
 
@@ -185,5 +195,3 @@ kprt_initptr:
 	dd 0
 
 kprt_data:
-
-	

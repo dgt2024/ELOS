@@ -156,8 +156,13 @@ ps2_miscFunc_keyUp:
 	movzx ecx, ax
 
 	mov ax, word[0x704]
+
+	cmp ax, 0
+	je ps2_miscFunc_skip
+
 	mov dh, 20
 	int 0x40
+ps2_miscFunc_skip:
 	ret
 
 ps2_layout:

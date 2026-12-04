@@ -1,1 +1,1 @@
-bin/shell-code;
+bin/shell-code;lib/kprt.lib;

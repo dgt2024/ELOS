@@ -45,7 +45,7 @@ kernel/container.asm
  - getRawContainer -> AX=HANDLE -> EDX=PTR
  - deleteContainer -> AX=HANDLE -> NO OUTPUT
 kernel/procedure.asm
- - createProcedure -> ESI=NAME,AX=CODE CMHNDL,BL=FLAGS,ECX=NAMESIZE,DX=DESC -> DX=PDHNDL
+ - createProcedure -> ESI=NAME,AX=CODE CMHNDL,BL=FLAGS,ECX=NAMESIZE -> DX=PDHNDL
  - registerProcedure -> AX=HNDL -> NO OUTPUT
 kernel/link.asm
  - giveContainer -> AX=HNDL,BX=PDHNDL -> NO OUTPUT

@@ -44,6 +44,9 @@ pit_stuff2:
 	sti
 	rdtsc
 	cli
+	mov al, 0x20
+	out 0x20, al
+
 	sub eax, dword[0x684]
 	mov dword[0x684], eax
 

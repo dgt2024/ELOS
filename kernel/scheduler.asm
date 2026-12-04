@@ -22,7 +22,7 @@ startScheduler_loop:
 	cmp byte[0x200052], 0
 	jne startScheduler_run
 
-	test byte[0x200030], 0x02
+	test byte[0x200030], 0x40
 	jnz startScheduler_run
 	jmp startScheduler_afterYield
 
@@ -83,7 +83,7 @@ yieldScheduler:
 	mov fs, ax
 	mov gs, ax
 	pop eax
-
+	
 	cmp word[0x610], 0
 	je yieldScheduler_skip
 

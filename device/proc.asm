@@ -145,7 +145,7 @@ listCSVLoop:
 	mov edi, shellFilename
 	mov ecx, shellFilename_end - shellFilename
 	call dword[kprtlibAddr]
-	cli
+	sti
 	jmp $
 
 intToStr:
@@ -184,7 +184,7 @@ kprtlibAddr:
 	dd 0
 
 shellFilename:
-	db "bin/shell.app", 0
+	db "bin/shell.app;args"
 shellFilename_end:
 
 kprtlibFilename:

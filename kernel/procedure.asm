@@ -1,8 +1,10 @@
 createProcedure:
+	pushf
+	cli
+
 	push ax
 	push ecx ; Save title size
 	push esi ; Save title addr
-	push dx ; Save Parent TID
 	push bx ; Save flags
 	push ax ; Save code container HNDL
 
@@ -29,10 +31,14 @@ createProcedure:
 	push edx
 	add edx, 0x1000
 	mov dword[0x4028], edx
-	pop edx
 
-	invlpg[0x204000]
-	invlpg[0x205000]
+	mov eax, 0x204000
+	mov dh, 0
+	int 0x41
+
+	mov eax, 0x205000
+	int 0x41
+	pop edx
 
 	; Clear CR3 (page directory)
 	push ecx
@@ -70,8 +76,10 @@ createProcedure_irq:
 	xor eax, eax
 	mov dword[edi+0x34], eax ; PDHNDL->SENT#|SYSC#
 
-	pop dx
-	mov word[edi+0x38], dx ; PDHNDL->DESC
+	mov ax, word[0x612]
+	mov word[edi+0x38], ax ; PDHNDL->DESC
+
+	xor eax, eax
 	mov dword[edi+0x3c], eax ; PDHNDL->UPTIME
 	mov byte[edi+0x52], al ; PDHNDL->N#
 	mov dword[edi+0x54], eax ; PDHNDL->ALLOC#
@@ -164,6 +172,7 @@ createProcedure_noClamp:
 	call mapContainer
 	pop edx
 
+	popf
 	ret
 
 registerProcedure:

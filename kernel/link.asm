@@ -2,8 +2,7 @@ giveContainer:
 	movzx eax, ax
 	movzx ebx, bx
 
-	cmp word[eax*8+0x1fffa], bx
-	jne giveContainer_error
+	mov word[eax*8+0x1fffa], bx
 
 	mov ebp, dword[ebx*8+0x1fffc]
 	and bp, 0xf000

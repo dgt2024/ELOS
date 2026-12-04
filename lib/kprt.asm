@@ -21,7 +21,17 @@ kprt_lookup:
 	dw kprt_exec
 
 kprt_exec:
+	push ecx
 	push edi
+
+	push edi
+	mov al, ';'
+	mov ecx, 0xffffffff
+	repne scasb
+	pop edi
+
+	not ecx
+
 	push ecx
 
 	mov eax, "LDFS"
@@ -39,7 +49,7 @@ kprt_exec:
 	mov dword[ebp+kprt_ptr], edx
 
 	pop ecx
-	pop esi
+	mov esi, dword[esp]
 
 	push ecx
 
@@ -57,10 +67,12 @@ kprt_exec:
 
 	lea edi, [ebp+kprt_data]
 
+kprt_exec_loop:
+	push edi
+
 	mov al, 0
 	mov ecx, 0xffffffff
 	repne scasb
-	inc edi
 
 	push edi
 	mov al, 0
@@ -96,8 +108,67 @@ kprt_exec:
 	mov eax, edx
 	call kprt_findContainer
 
+	cmp word[ebp+kprt_execHndl], 0
+	jne kprt_exec_notCode
+
+	pop edi
+	pop esi
+	pop ecx
+	push edi
+
+	mov ax, dx
+	mov word[ebp+kprt_execHndl], dx
+
+	mov bl, 0xc0
+	mov dh, 5
+	int 0x40
+	jmp kprt_exec_iterate
+
+kprt_exec_notCode:
 	cli
 	jmp $
+
+kprt_exec_iterate:
+	pop edi
+
+	mov al, ';'
+	mov ecx, 0xffffffff
+	repne scasb
+
+	cmp byte[edi], 0
+	jne kprt_exec_loop
+
+	clc
+	ret
+
+kprt_findContainer:
+	mov dh, 18
+	int 0x40
+
+	and ax, 0xf000
+	mov eax, edx
+	mov edi, 0x20004
+	mov ecx, 0x10000
+
+kprt_findContainer_loop:
+	mov ebx, dword[edi]
+	and bx, 0xf000
+
+	cmp eax, ebx
+	je kprt_findContainer_found
+
+	add edi, 8
+	loop kprt_findContainer_loop
+	stc
+	ret
+
+kprt_findContainer_found:
+	not cx
+	mov dx, cx
+	add dx, 2
+
+	clc
+	ret
 
 kprt_fs:
 	dw 0
@@ -108,6 +179,9 @@ kprt_execHndl:
 	dw 0
 
 kprt_ptr:
+	dd 0
+
+kprt_initptr:
 	dd 0
 
 kprt_data:

@@ -50,7 +50,12 @@ createProcedure:
 
 	mov dword[edi+0xc], 0x40001ffc ; PDHNDL->ESP
 	mov dword[edi+0x20], 0x40002000 ; PDHNDL->EIP
-	mov dword[edi+0x24], 0x1202 ; PDHNDL->EFLAGS
+	mov dword[edi+0x24], 0x2002 ; PDHNDL->EFLAGS
+
+	test byte[0x6ff], 0x02
+	jnz createProcedure_irq
+	or byte[edi+0x25], 0x02
+createProcedure_irq:
 
 	inc dword[0x608]
 	mov eax, dword[0x608]

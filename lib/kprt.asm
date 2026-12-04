@@ -66,7 +66,6 @@ kprt_exec:
 	mov ecx, 0xffffffff
 	repne scasb
 	mov esi, edi
-	dec esi
 
 	mov edi, dword[esp]
 

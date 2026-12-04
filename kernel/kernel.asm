@@ -66,6 +66,8 @@ main:
 	wrmsr
 main_noNX:
 
+	or byte[0x6ff], 0x02
+
 	; Run procedures
 	jmp startScheduler
 

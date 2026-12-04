@@ -15,7 +15,6 @@ ldfs_readFunc:
 	mov ecx, 0xffffffff
 	mov al, 0
 	repne scasb
-	dec edi
 
 	movzx ecx, word[esi]
 	dec ecx

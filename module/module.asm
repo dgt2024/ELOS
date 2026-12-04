@@ -31,21 +31,21 @@ __lib_name:
 	db "lib"
 times 16 - ($ - __lib_name) db 0
 
-	dw __bin_end - __bin
-	db 01010000b
-	db 0
-	dd _LSECTOR+3
-__bin_name:
-	db "bin"
-times 16 - ($ - __bin_name) db 0
-
 	dw __mod_end - __mod
 	db 01010000b
 	db 0
-	dd _LSECTOR+4
+	dd _LSECTOR+3
 __mod_name:
 	db "mod"
 times 16 - ($ - __mod_name) db 0
+
+	dw __bin_end - __bin
+	db 01010000b
+	db 0
+	dd _LSECTOR+4
+__bin_name:
+	db "bin"
+times 16 - ($ - __bin_name) db 0
 
 __root_end:
 times 512 - ($ - $$) db 0				; _LSECTOR+1 /config/
@@ -100,41 +100,7 @@ __kprtlib_name:
 times 16 - ($ - __kprtlib_name) db 0
 
 __lib_end:
-times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /bin/
-__bin:
-
-	dw __bin_end - __bin
-	db 01010000b
-	db 0
-	dd _LSECTOR+3
-	db "."
-times 15 db 0
-
-	dw __root_end - __root
-	db 01010000b
-	db 0
-	dd _LSECTOR+0
-	db ".."
-times 14 db 0
-
-	dw __shellcode_end - __shellcode
-	db 01010011b
-	db 0
-	dd _LSECTOR+7
-__shellcode_name:
-	db "shell-code"
-times 16 - ($ - __shellcode_name) db 0
-
-	dw __shellapp_end - __shellapp
-	db 01010011b
-	db 0
-	dd _LSECTOR+8
-__shellapp_name:
-	db "shell.app"
-times 16 - ($ - __shellapp_name) db 0
-
-__bin_end:
-times 512*4 - ($ - $$) db 0				; _LSECTOR+4 /mod/
+times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /mod/
 __mod:
 
 	dw __mod_end - __mod
@@ -154,7 +120,7 @@ times 14 db 0
 	dw __uart_end - __uart
 	db 01010011b
 	db 0
-	dd _LSECTOR+9
+	dd _LSECTOR+7
 __uart_name:
 	db "uart.sys"
 times 16 - ($ - __uart_name) db 0
@@ -162,7 +128,7 @@ times 16 - ($ - __uart_name) db 0
 	dw __pit_end - __pit
 	db 01010011b
 	db 0
-	dd _LSECTOR+10
+	dd _LSECTOR+8
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
@@ -170,7 +136,7 @@ times 16 - ($ - __pit_name) db 0
 	dw __ps2_end - __ps2
 	db 01010011b
 	db 0
-	dd _LSECTOR+11
+	dd _LSECTOR+9
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
@@ -178,12 +144,46 @@ times 16 - ($ - __ps2_name) db 0
 	dw __wrap_end - __wrap
 	db 01010011b
 	db 0
-	dd _LSECTOR+12
+	dd _LSECTOR+10
 __wrap_name:
 	db "wrap.sys"
 times 16 - ($ - __wrap_name) db 0
 
 __mod_end:
+times 512*4 - ($ - $$) db 0				; _LSECTOR+4 /bin/
+__bin:
+
+	dw __bin_end - __bin
+	db 01010000b
+	db 0
+	dd _LSECTOR+3
+	db "."
+times 15 db 0
+
+	dw __root_end - __root
+	db 01010000b
+	db 0
+	dd _LSECTOR+0
+	db ".."
+times 14 db 0
+
+	dw __shellcode_end - __shellcode
+	db 01010011b
+	db 0
+	dd _LSECTOR+11
+__shellcode_name:
+	db "shell-code"
+times 16 - ($ - __shellcode_name) db 0
+
+	dw __shellapp_end - __shellapp
+	db 01010011b
+	db 0
+	dd _LSECTOR+12
+__shellapp_name:
+	db "shell.app"
+times 16 - ($ - __shellapp_name) db 0
+
+__bin_end:
 times 512*5 - ($ - $$) db 0				; _LSECTOR+5 /config/mod.cfg
 
 __modcfg:
@@ -197,20 +197,7 @@ __kprtlib:
 %include "lib/kprt.asm"
 __kprtlib_end:
 
-times 512 - ($ - $$) db 0				; _LSECTOR+7 /bin/shell
-
-section .bin.code vstart=0x40002000
-__shellcode:
-%include "staging/shell.asm"
-__shellcode_end:
-
-times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/shell
-
-__shellapp:
-incbin "staging/shell.app"
-__shellapp_end:
-
-times 512*2 - ($ - $$) db 0				; _LSECTOR+9 /mod/uart.sys
+times 512 - ($ - $$) db 0				; _LSECTOR+9 /mod/uart.sys
 
 section .driver.uart vstart=0x80000000
 __uart:
@@ -238,4 +225,17 @@ __wrap:
 %include "module/common/wrap.asm"
 __wrap_end:
 
-times 512 - ($ - $$) db 0
+times 512 - ($ - $$) db 0				; _LSECTOR+7 /bin/shell
+
+section .bin.code vstart=0x40002000
+__shellcode:
+%include "staging/shell.asm"
+__shellcode_end:
+
+times 512 - ($ - $$) db 0				; _LSECTOR+8 /bin/shell
+
+__shellapp:
+incbin "staging/shell.app"
+__shellapp_end:
+
+times 512*2 - ($ - $$) db 0

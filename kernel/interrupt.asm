@@ -5,7 +5,7 @@ registerInterrupt:
 
 	mov word[0x3000+eax*2], bx
 
-	mov dword[0x802+eax*8], 0xae000008
+	mov dword[0x802+eax*8], 0x8e000008
 	mov word[0x800+eax*8], IRQCall
 	clc
 	ret

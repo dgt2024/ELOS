@@ -156,6 +156,13 @@ INT 0x40 Driver ABI
 	DH=21;	readNotification
 	DH=22;	userSingle
 	DH=23;	userShare
+INT 0x41 Driver ABI (ring 0)
+	DH=0;	userUpdatePage
+	DH=1;	userUpdateIDT
+	DH=2;	userUpdateCR3
+	DH=3;	userSetStateDown
+	DH=4;	userYieldScheduler
+	DH=5;	userEndProcedure
 
 **PCI init structure**
 

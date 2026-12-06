@@ -156,6 +156,7 @@ INT 0x40 Driver ABI
 	DH=21;	readNotification
 	DH=22;	userSingle
 	DH=23;	userShare
+	DH=24;	userAllocate
 INT 0x41 Driver ABI (ring 0)
 	DH=0;	userUpdatePage
 	DH=1;	userUpdateIDT

@@ -52,7 +52,7 @@ kernelProcMain_initLoop:
 	int 0x40
 
 	mov edi, listCSVFilename_end
-	inc edi
+	mov edi, dword[edi+1]
 listCSVLoop:
 	push eax
 	push edi
@@ -62,6 +62,7 @@ listCSVLoop:
 	repne scasb ; find last reg
 
 	mov eax, edi ; here should be the address of the driver
+	mov eax, dword[eax]
 
 	mov dh, 18
 	int 0x40
@@ -188,13 +189,14 @@ kprtlibAddr:
 shellFilename:
 	db "bin/shell.app;args"
 shellFilename_end:
+	dd 0
 
 kprtlibFilename:
 	db "lib/kprt.lib", 0
 kprtlibFilename_end:
-	db 0
+	dd 0
 
 listCSVFilename:
 	db "config/mod.cfg", 0
 listCSVFilename_end:
-	db 0
+	dd 0

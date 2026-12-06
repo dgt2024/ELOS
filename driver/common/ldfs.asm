@@ -12,9 +12,21 @@ ldfs_readFunc:
 	call ldfs_findFile
 	jc ldfs_readFunc_err
 
+	mov bx, word[ebp+2]
+	and bx, 0x77f7
+
 	mov ecx, 0xffffffff
 	mov al, 0
 	repne scasb
+
+	mov ax, word[ebp]
+	shr ax, 12
+
+	mov dh, 24
+	int 0x40
+
+	mov dword[edi], edx
+	mov edi, edx
 
 	movzx ecx, word[esi]
 	dec ecx
@@ -120,6 +132,7 @@ ldfs_findFile_strcmp:
 	mov word[ldfs_pwd+4], ax
 
 	add edi, edx
+	mov ebp, esi
 	mov esi, ldfs_free
 
 	inc edi

@@ -2,46 +2,40 @@ section .filesystem						; _LSECTOR+0 /
 __root:
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db "."
 times 15 db 0
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db ".."
 times 14 db 0
 
 	dw __config_end - __config
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+1
 __config_name:
 	db "config"
 times 16 - ($ - __config_name) db 0
 
 	dw __lib_end - __lib
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+2
 __lib_name:
 	db "lib"
 times 16 - ($ - __lib_name) db 0
 
 	dw __mod_end - __mod
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+3
 __mod_name:
 	db "mod"
 times 16 - ($ - __mod_name) db 0
 
 	dw __bin_end - __bin
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+4
 __bin_name:
 	db "bin"
@@ -52,22 +46,19 @@ times 512 - ($ - $$) db 0				; _LSECTOR+1 /config/
 __config:
 
 	dw __config_end - __config
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+1
 	db "."
 times 15 db 0
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db ".."
 times 14 db 0
 
 	dw __modcfg_end - __modcfg
-	db 01010011b
-	db 0
+	dw 0x8003
 	dd _LSECTOR+5
 __modcfg_name:
 	db "mod.cfg"
@@ -78,22 +69,19 @@ times 512*2 - ($ - $$) db 0				; _LSECTOR+2 /lib/
 __lib:
 
 	dw __lib_end - __lib
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+2
 	db "."
 times 15 db 0
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db ".."
 times 14 db 0
 	
 	dw __kprtlib_end - __kprtlib
-	db 01010000b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+6
 __kprtlib_name:
 	db "kprt.lib"
@@ -104,46 +92,40 @@ times 512*3 - ($ - $$) db 0				; _LSECTOR+3 /mod/
 __mod:
 
 	dw __mod_end - __mod
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+4
 	db "."
 times 15 db 0
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db ".."
 times 14 db 0
 
 	dw __uart_end - __uart
-	db 01010011b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+7
 __uart_name:
 	db "uart.sys"
 times 16 - ($ - __uart_name) db 0
 
 	dw __pit_end - __pit
-	db 01010011b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+8
 __pit_name:
 	db "pit.sys"
 times 16 - ($ - __pit_name) db 0
 
 	dw __ps2_end - __ps2
-	db 01010011b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+9
 __ps2_name:
 	db "ps2.sys"
 times 16 - ($ - __ps2_name) db 0
 
 	dw __wrap_end - __wrap
-	db 01010011b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+10
 __wrap_name:
 	db "wrap.sys"
@@ -154,30 +136,26 @@ times 512*4 - ($ - $$) db 0				; _LSECTOR+4 /bin/
 __bin:
 
 	dw __bin_end - __bin
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+3
 	db "."
 times 15 db 0
 
 	dw __root_end - __root
-	db 01010000b
-	db 0
+	dw 0x0000
 	dd _LSECTOR+0
 	db ".."
 times 14 db 0
 
 	dw __shellcode_end - __shellcode
-	db 01010011b
-	db 0
+	dw 0x8007
 	dd _LSECTOR+11
 __shellcode_name:
 	db "shell-code"
 times 16 - ($ - __shellcode_name) db 0
 
 	dw __shellapp_end - __shellapp
-	db 01010011b
-	db 0
+	dw 0x8002
 	dd _LSECTOR+12
 __shellapp_name:
 	db "shell.app"

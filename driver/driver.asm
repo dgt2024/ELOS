@@ -62,7 +62,7 @@ loadDriver:
 	mov dword[loadDriver_data], eax
 	mov byte[loadDriver_data+4], bl
 
-	mov al, 2 ; allocates DDHNDL + PD + PT
+	mov al, 1 ; allocates DDHNDL + PD + PT
 	call pageAllocate
 
 	push edx ; Save DDHNDL address for later

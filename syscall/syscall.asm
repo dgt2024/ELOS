@@ -66,6 +66,7 @@ kernelABIDriver_lookup:
 	dd readNotification
 	dd userCreateSingle
 	dd userCreateShare
+	dd userAllocate
 
 kernelABIDriverR0:
 	inc dword[0x680]

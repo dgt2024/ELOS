@@ -141,7 +141,7 @@ Take into account the kernel never uses any driver, so at first, the scheduler i
 
 kproc starts by using the file descriptor table to load and run the initial drivers (like filesystem, disk, output...). Then it loads config/mod.cfg, which has an array of the filenames of the drivers, separated by semicolons.
 
-Afterwards, kproc starts a shell, where there are no built-in commands, but instead runs each command as a file in the filesystem, even basic utilities.
+Afterwards, kproc starts shell.app, which is a separate module located at bin/shell.app (ran utilizing kprt.lib exec())
 
 \subsubsection{Directory Tree}
 
@@ -154,6 +154,7 @@ Afterwards, kproc starts a shell, where there are no built-in commands, but inst
 	\item[driver] Drivers, more in \S\ref{driverref}
 	\item[kernel] Subsystems of the kernel, miscellaneous
 	\item[module] Filesystem structure, more in \S\ref{fsref}
+	\item[syscall] User Syscall Wrappers, more in \S\ref{syscallref}
 	\item[tools] Tooling needed to run/debug code
 \end{description}
 
@@ -186,10 +187,27 @@ The configurations directory with one file: mod.cfg, which simply has a list of 
 \paragraph{/lib/}
 The library directory has various libraries that can be linked to programs
 
+\paragraph{/mod/}
+The module directory is a folder with all the drivers /config/mod.cfg points to. Note it's optional for the drivers pointed at by the configuration file to be here, and its optional for all the files here to be drivers themselves.
+
 \paragraph{/bin/}
 The binary directory has various files with all the binaries that the user can call through the shell
 
-\paragraph{/mod/}
-The module directory is a folder with all the drivers /config/mod.cfg points to. Note it's optional for the drivers pointed at by the configuration file to be here, and its optional for all the files here to be drivers themselves.
+\subsubsection{Syscall Wrappers}
+\label{syscallref}
+
+This folder contains all the functions definitions of the user wrappers, similar to kprt.lib except built-in as kernel syscall.
+
+\paragraph{nonprvldg}
+User wrapper function definitions for non-priviledged applications.
+
+\paragraph{prvldg0}
+User functions defined and ran in ring 0 (only for priviledged applications).
+
+\paragraph{prvldg1}
+Similar to prvldg0, except that instead of running in ring 0, it's ran in ring 1. They're mostly wrappers of built-in functions.
+
+\paragraph{syscall}
+Initialization of syscall functions, more in its deeper resolution in the technicalities of the OS.
 
 \end{document}

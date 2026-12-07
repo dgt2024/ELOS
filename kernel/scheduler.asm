@@ -77,6 +77,10 @@ yieldScheduler:
 	push eax
 	mov al, 0x20
 	out 0x20, al
+	pop eax
+yieldScheduler_noEOI:
+	cli
+	push eax
 	mov ax, 0x10
 	mov ds, ax
 	mov es, ax

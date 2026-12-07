@@ -20,7 +20,7 @@ sendNotification:
 
 	inc byte[0x204052]
 
-	or byte[0x204030], 0x20
+	or byte[0x204030], 0x40
 	clc
 	ret
 

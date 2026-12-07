@@ -42,12 +42,12 @@ userEndProcedure_skipHNDL:
 
 userSetStateDown:
 	add esp, 4
-	and byte[0x200030], 0xdf ; set down
-	jmp yieldScheduler
+	and byte[0x200030], 0xbf ; set down
+	jmp yieldScheduler_noEOI
 
 userYieldScheduler:
 	add esp, 4
-	jmp yieldScheduler
+	jmp yieldScheduler_noEOI
 
 userUpdatePage:
 	invlpg [eax]

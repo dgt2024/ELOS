@@ -104,13 +104,13 @@ ps2_secondCtrl:
 	mov edi, ps2_initStr
 	mov ecx, ps2_initStr_end - ps2_initStr
 	mov ax, 0 ; log
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
 	mov al, 0x00
 	mov ebx, "PS/2"
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	mov bx, dx
@@ -118,20 +118,20 @@ ps2_secondCtrl:
 	mov al, 0x21
 	push ebx
 
-	mov dh, 19
+	mov dh, 20
 	int 0x40
 
 	pop ebx
 
 	mov al, 0x2c
-	mov dh, 19
+	mov dh, 20
 	int 0x40
 
 	in al, 0x60
 	ret
 
 ps2_error:
-	mov dh, 11
+	mov dh, 12
 	int 0x40
 
 	stc
@@ -160,7 +160,7 @@ ps2_miscFunc_keyUp:
 	cmp ax, 0
 	je ps2_miscFunc_skip
 
-	mov dh, 20
+	mov dh, 21
 	int 0x40
 ps2_miscFunc_skip:
 	ret

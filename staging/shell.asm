@@ -1,12 +1,12 @@
 __shellcode_main:
 	mov eax, "OUT "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx
 	mov edi, __shellcode_init
 	mov ecx, __shellcode_init_end - __shellcode_init
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 	

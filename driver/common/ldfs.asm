@@ -4,7 +4,7 @@ ldfs_fdt:
 times 0x20 - ($ - ldfs_fdt) db 0
 	mov al, 0x00
 	mov ebx, "LDFS"
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 	ret
 
@@ -22,7 +22,7 @@ ldfs_readFunc:
 	mov ax, word[ebp]
 	shr ax, 12
 
-	mov dh, 24
+	mov dh, 25
 	int 0x40
 
 	mov dword[edi], edx
@@ -37,7 +37,7 @@ ldfs_findFile_readLoop:
 
 	mov ecx, dword[ldfs_pwd]
 	mov ax, word[ldfs_disk]
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -73,7 +73,7 @@ ldfs_findFile_loop:
 	mov edi, ldfs_free
 	mov ecx, dword[ldfs_pwd]
 	mov ax, word[ldfs_disk]
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -172,14 +172,14 @@ ldfs_ctrlFunc:
 	mov word[ldfs_mainDevType+1], cx
 
 	mov eax, "PCI "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	mov edi, ldfs_mainDevType
 	mov ecx, 0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -196,7 +196,7 @@ ldfs_ctrlFunc:
 	mov edi, ldfs_mainDevMessage
 	mov ecx, ldfs_mainDevMessage_end - ldfs_mainDevMessage
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 	pop ecx

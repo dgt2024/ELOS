@@ -5,19 +5,19 @@ ata_fdt:
 times 0x20 - ($ - ata_fdt) db 0
 	mov al, 0x00
 	mov ebx, "ATA "
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	mov word[ata_pciData+1], dx
 
 	mov eax, "PCI "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	mov edi, ata_pciData
-	mov dh, 13
+	mov dh, 14
 	mov bl, 0
 	int 0x40
 	ret
@@ -27,7 +27,7 @@ ata_initFunc:
 
 	mov ebx, ecx
 	mov al, 0x01
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 	push edx
 
@@ -35,14 +35,14 @@ ata_initFunc:
 	mov byte[ata_initFunc_pciData], 1
 
 	mov eax, "PCI "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	mov edi, ata_initFunc_pciData ; ata read PCI device
 	mov cl, 0x8
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -60,7 +60,7 @@ ata_initFunc:
 	push eax
 	mov edi, ata_initFunc_pciData ; ata read PCI device
 	mov cl, 0x10
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -69,7 +69,7 @@ ata_initFunc:
 
 	mov edi, ata_initFunc_pciData ; ata read PCI device
 	mov cl, 0x14
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -87,7 +87,7 @@ ata_initFunc_nativePrimary:
 	push eax
 	mov edi, ata_initFunc_pciData ; ata read PCI device
 	mov cl, 0x18
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -96,7 +96,7 @@ ata_initFunc_nativePrimary:
 
 	mov edi, ata_initFunc_pciData ; ata read PCI device
 	mov cl, 0x1c
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
@@ -116,7 +116,7 @@ ata_initFunc_nativeSecondary:
 	pop eax
 
 	; delete dummy
-	mov dh, 16
+	mov dh, 17
 	int 0x40
 
 	pop ecx ; PCI device
@@ -174,7 +174,7 @@ ata_initFunc_poll:
 	mov bl, byte[ata_deviceCount]
 	or bl, cl
 	mov al, 0x01
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	cmp word[ata_mainDevice], 0
@@ -191,7 +191,7 @@ ata_initFunc_notmain:
 	mov edi, ata_initStr
 	mov ecx, ata_initStr_end - ata_initStr
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 ata_initFunc_nodev:
@@ -288,22 +288,22 @@ ata_fnshFunc:
 	cmp edx, "ATA "
 	jne ata_fnshFunc_NA
 	mov eax, edx
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 	
 	mov ax, dx ; destination: LDFS
-	mov dh, 16
+	mov dh, 17
 	int 0x40
 
 	mov eax, "LDFS"
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	; print string2 on COM1
 	mov ax, dx
 
 	mov cx, word[ata_mainDevice]
-	mov dh, 13
+	mov dh, 14
 	mov bl, 7
 	int 0x40
 ata_fnshFunc_NA:

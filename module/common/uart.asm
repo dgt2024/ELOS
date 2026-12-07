@@ -53,7 +53,7 @@ uart_findCOMPorts:
 	out dx, al
 
 	mov al, 0x00
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 uart_skip:

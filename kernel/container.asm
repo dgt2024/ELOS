@@ -52,3 +52,34 @@ getRawContainer:
 getRawContainer_error:
 	stc
 	ret
+
+getRawHandle:
+	call getRawAddress
+
+	and ax, 0xf000
+	mov eax, edx
+	mov edi, 0x20004
+	mov ecx, 0x10000
+
+getRawHandle_loop:
+	mov ebx, dword[edi]
+	and bx, 0xf000
+
+	cmp eax, ebx
+	je getRawHandle_found
+
+	add edi, 8
+	loop getRawHandle_loop
+
+	cli
+	jmp $
+	stc
+	ret
+
+getRawHandle_found:
+	not cx
+	mov dx, cx
+	add dx, 2
+
+	clc
+	ret

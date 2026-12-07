@@ -3,7 +3,7 @@ kmsg_fdt:
 times 0x20 - ($ - kmsg_fdt) db 0
 	mov al, 0x00
 	mov ebx, "KMSG"
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	mov word[kmsg_device], 1
@@ -37,7 +37,7 @@ kmsg_wrteFunc_reset:
 	inc dword[kmsg_buffptr]
 
 	mov ax, word[kmsg_device]
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 	ret

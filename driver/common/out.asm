@@ -5,7 +5,7 @@ out_fdt:
 times 0x20 - ($ - out_fdt) db 0
 	mov al, 0x00
 	mov ebx, "OUT "
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 	ret
 

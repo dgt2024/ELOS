@@ -7,7 +7,7 @@ kernelProcMain_initLoop:
 	shl eax, 4
 	mov bl, byte[esi+2]
 
-	mov dh, 17
+	mov dh, 18
 	int 0x40
 
 	add esi, 3
@@ -21,12 +21,12 @@ kernelProcMain_initLoop:
 	mov edi, str
 	mov ecx, str_end-str
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
 	mov eax, "OUT "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx ; destination: PCI
@@ -34,44 +34,26 @@ kernelProcMain_initLoop:
 	; print string2 on OUT
 	mov edi, bootStr
 	mov ecx, bootStr_end - bootStr
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
 	; read mod/ldfs
 	mov eax, "LDFS"
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx
 
 	mov edi, listCSVFilename
 	mov ecx, listCSVFilename_end - listCSVFilename
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 
 	mov edi, listCSVFilename_end
 	mov edi, dword[edi+1]
 listCSVLoop:
-	push eax
-	push edi
-
-	mov ecx, 0xffffffff
-	mov al, 0
-	repne scasb ; find last reg
-
-	mov eax, edi ; here should be the address of the driver
-	mov eax, dword[eax]
-
-	mov dh, 18
-	int 0x40
-
-	mov ebp, edx
-
-	pop edi
-	pop eax
-
 	push eax
 	push eax
 	push edi
@@ -85,17 +67,27 @@ listCSVLoop:
 
 	not ecx ; get size of filename
 
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
+	int 0x40
+
+	mov ecx, 0xffffffff
+	mov al, 0
+	repne scasb ; find last reg
+
+	mov eax, edi ; here should be the address of the driver
+	mov eax, dword[eax]
+
+	mov dh, 19
 	int 0x40
 
 	pop edi
 	pop eax
 
-	mov eax, ebp
+	mov eax, edx
 	mov bl, 1
 
-	mov dh, 17
+	mov dh, 18
 	int 0x40
 
 	mov ecx, 0xffffffff
@@ -109,31 +101,31 @@ listCSVLoop:
 	sti
 
 	mov eax, "KMSG"
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov ax, dx ; destination: PCI
 
 	; print string2 on OUT
 	mov cx, 2
-	mov dh, 13
+	mov dh, 14
 	mov bl, 7
 	int 0x40
 
 	mov al, 0
-	mov dh, 23
+	mov dh, 24
 	int 0x40
 
 	mov dword[kprtlibAddr], edx
 
 	mov eax, "LDFS"
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov edi, kprtlibFilename
 	mov ecx, kprtlibFilename_end - kprtlibFilename
 	mov ax, dx
-	mov dh, 13
+	mov dh, 14
 	mov bl, 2
 	int 0x40
 

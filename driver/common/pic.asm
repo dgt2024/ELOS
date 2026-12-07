@@ -21,13 +21,13 @@ times 0x20 - ($ - pic_fdt) db 0
 	mov edi, pic_initStr
 	mov ecx, pic_initStr_end - pic_initStr
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
 	mov al, 0x00
 	mov ebx, "PIC "
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	mov ax, dx

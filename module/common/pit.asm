@@ -18,11 +18,11 @@ times 0x20 - ($ - pit_fdt) db 0
 	mov edi, pit_initStr
 	mov ecx, pit_initStr_end - pit_initStr
 	mov ax, 0 ; log
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
-	mov dh, 11
+	mov dh, 12
 	int 0x40
 	sti
 	jmp $

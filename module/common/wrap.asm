@@ -3,13 +3,13 @@ wrap_fdt:
 times 0x20 - ($ - wrap_fdt) db 0
 	mov al, 0x00
 	mov ebx, "WRAP"
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 
 	mov word[wrap_device], dx
 
 	mov eax, "PCI "
-	mov dh, 14
+	mov dh, 15
 	int 0x40
 
 	mov word[wrap_device+2], dx
@@ -33,7 +33,7 @@ wrap_readFunc:
 	mov bl, byte[esi+12]
 
 	mov ax, word[wrap_device+2]
-	mov dh, 13
+	mov dh, 14
 	int 0x40
 	ret
 

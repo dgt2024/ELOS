@@ -5,13 +5,13 @@ times 0x20 - ($ - pci_fdt) db 0
 	mov edi, pci_initMessage
 	mov ecx, pci_initMessage_end - pci_initMessage
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
 	mov al, 0x00
 	mov ebx, "PCI "
-	mov dh, 15
+	mov dh, 16
 	int 0x40
 	ret
 
@@ -44,7 +44,7 @@ pci_initFunc:
 	mov edi, pci_devInitMessage
 	mov ecx, pci_devInitMessage_end - pci_devInitMessage
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 	
@@ -135,7 +135,7 @@ pci_initFunc_finish:
 	mov edi, pci_devEndMessage
 	mov ecx, pci_devEndMessage_end - pci_devEndMessage
 	mov ax, 0 ; linux' /dev/ttyS0
-	mov dh, 13
+	mov dh, 14
 	mov bl, 6
 	int 0x40
 
@@ -143,7 +143,7 @@ pci_initFunc_finish:
 
 	mov ecx, ebx
 	mov ax, word[edi+1] ; PCI device waiting
-	mov dh, 13
+	mov dh, 14
 	mov bl, 4
 	int 0x40
 	ret
@@ -154,7 +154,7 @@ pci_initFunc_found:
 
 	mov ecx, ebx
 	mov ax, word[edi+1] ; PCI device waiting
-	mov dh, 13
+	mov dh, 14
 	mov bl, 0
 	int 0x40
 

@@ -51,6 +51,7 @@ kernelABIDriver_lookup:
 	dd registerProcedure
 	dd giveContainer
 	dd mapContainer
+	dd getRawHandle
 	dd registerDriver
 	dd mapDriver
 	dd runDriver

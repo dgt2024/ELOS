@@ -71,8 +71,8 @@ getRawHandle_loop:
 	add edi, 8
 	loop getRawHandle_loop
 
-	cli
-	jmp $
+	not ecx
+
 	stc
 	ret
 

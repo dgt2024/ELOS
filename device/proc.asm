@@ -129,15 +129,10 @@ listCSVLoop:
 	mov bl, 2
 	int 0x40
 
-	mov edi, dword[kprtlibAddr]
-	mov esi, kprtlibFilename_end+1
-	mov ecx, 0x200
-	rep movsb
-
 	mov dh, 0
 	mov edi, shellFilename
 	mov ecx, shellFilename_end - shellFilename
-	call dword[kprtlibAddr]
+	call dword[kprtlibFilename_end+1]
 
 	mov word[0x704], dx
 	sti

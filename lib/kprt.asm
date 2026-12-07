@@ -71,6 +71,8 @@ kprt_exec:
 	mov ecx, 0xffffffff
 	repne scasb
 
+	mov edi, dword[edi]
+
 kprt_exec_loop:
 	push edi
 
@@ -99,6 +101,7 @@ kprt_exec_loop:
 	mov dh, 23
 	int 0x40
 
+	mov esi, dword[esi]
 	mov edi, edx
 	mov ecx, 0x200
 	rep movsb
@@ -109,8 +112,7 @@ kprt_exec_loop:
 	mov dh, 9
 	int 0x40
 
-	mov dx, word[ebp+kprt_execHndl]
-	cmp dx, 0
+	cmp word[ebp+kprt_execHndl], 0
 	jne kprt_exec_notCode
 
 	pop edi

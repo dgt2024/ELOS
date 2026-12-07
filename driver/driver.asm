@@ -94,7 +94,7 @@ loadDriver:
 
 	mov eax, dword[loadDriver_data]
 
-	and ax, 0x0fff
+	and eax, 0x0fff
 
 	movzx ecx, byte[loadDriver_data+4]
 	shl ecx, 9

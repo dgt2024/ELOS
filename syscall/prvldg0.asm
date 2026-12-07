@@ -42,7 +42,7 @@ userEndProcedure_skipHNDL:
 
 userSetStateDown:
 	add esp, 4
-	and byte[0x200030], 0xfd ; set down
+	and byte[0x200030], 0xdf ; set down
 	jmp yieldScheduler
 
 userYieldScheduler:

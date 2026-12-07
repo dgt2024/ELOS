@@ -150,6 +150,8 @@ kprt_exec_iterate:
 	cmp byte[edi], 0
 	jne kprt_exec_loop
 
+	mov dx, word[ebp+kprt_execHndl]
+
 	clc
 	ret
 

@@ -20,7 +20,7 @@ sendNotification:
 
 	inc byte[0x204052]
 
-	or byte[0x204030], 0x02
+	or byte[0x204030], 0x20
 	clc
 	ret
 
@@ -32,10 +32,8 @@ readNotification:
 	cmp byte[0x200052], 0
 	je readNotification_none
 
-	mov ecx, dword[0x200100]
-	mov bl, byte[0x200103]
-
-	and ecx, 0x00ffffff
+	mov eax, dword[0x200100]
+	stosd
 
 	push ecx
 	movzx ecx, byte[0x200052]
@@ -45,6 +43,7 @@ readNotification:
 	pop ecx
 
 	dec byte[0x200052]
+
 	clc
 	ret
 

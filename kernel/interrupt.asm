@@ -26,7 +26,7 @@ IRQCall:
 	mov dword[0x614], esp
 	mov word[0x5a0], 0x21
 	mov dword[0x59c], 0x7400
-	mov dword[0x598], 0x1002
+	mov dword[0x598], 0x2002
 	mov word[0x594], 0x19
 	mov dword[0x590], IRQCall_switch
 
@@ -40,16 +40,25 @@ IRQCall_switch:
 	mov ax, word[0x700]
 	mov bl, 2
 	mov cl, 1
+	cli
 	call runDevice
+
+	cmp byte[0x702], 0x21
+	jne r
+	nop
+r:
 	movzx eax, byte[0x702]
 	mov ax, word[0x3000+eax*2]
 	mov bl, 3
+	cli
 	call runDevice
 	mov ax, word[0x700]
 	mov bl, 6
 	mov cl, 0
+	cli
 	call runDevice
 	popad
+	cli
 	int 0x30
 
 IRQCall_return:

@@ -13,7 +13,8 @@ DWORD		0x680		Global Syscall Count
 DWORD		0x684		TSC speed (In KHz)
 BYTE		0x6ff		CPU flags [0:NX]
 WORD		0x700		Interrupt Device
-BYTE		0x702		Interrupt # 
+BYTE		0x702		Interrupt #
+BYTE		0x703		Interrupt # (later)
 WORD		0x704		Focused PDHNDL (send events here)
 QWORD[]		0x800		IDT
 WORD[]		0x3000		Interrupt Drivers

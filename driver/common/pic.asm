@@ -41,9 +41,25 @@ pic_readFunc:
 	in al, 0xa0
 	mov ah, al
 	in al, 0x20
+
+	and al, 11111111b
+	movzx eax, ax
+
 	bsf ebx, eax
+	btr eax, ebx
+
 	add bl, 0x20
 	mov byte[0x702], bl
+
+	bsf ebx, eax
+	jz pic_readFunc_end
+
+	add bl, 0x20
+	mov byte[0x703], bl
+	ret
+
+pic_readFunc_end:
+	mov byte[0x703], 0x30
 	ret
 
 pic_writeFunc:

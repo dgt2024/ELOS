@@ -11,6 +11,7 @@ times 0x20 - ($ - ps2_fdt) db 0
 
 	mov al, 0x20 ; read config cmd
 	out 0x64, al
+	in al, 0x60
 
 	and al, 0xae ; clear 0, 4, 6
 	mov ah, al
@@ -19,7 +20,7 @@ times 0x20 - ($ - ps2_fdt) db 0
 	out 0x64, al
 
 	mov al, ah
-	out 0x64, al ; write it
+	out 0x60, al ; write it
 
 	mov al, 0xaa
 	out 0x64, al ; self-test
@@ -99,7 +100,21 @@ ps2_secondCtrl:
 	mov al, ah
 	out 0x60, al
 
+ps2_resend1:
+	mov al, 0xf0
+	out 0x60, al
+
 	in al, 0x60
+	cmp al, 0xfa
+	jne ps2_resend1
+	
+ps2_resend2:
+	mov al, 0x01
+	out 0x60, al
+
+	in al, 0x60
+	cmp al, 0xfa
+	jne ps2_resend2
 
 	mov edi, ps2_initStr
 	mov ecx, ps2_initStr_end - ps2_initStr
@@ -138,8 +153,14 @@ ps2_error:
 	ret
 
 ps2_miscFunc:
-	; mouse not rn
 	in al, 0x60
+	mov ah, al
+
+	in al, 0x64
+	test al, 0x01
+	jnz ps2_miscFunc
+
+	mov al, ah
 
 	mov bl, 0x10
 
@@ -164,6 +185,14 @@ ps2_miscFunc_keyUp:
 	int 0x40
 ps2_miscFunc_skip:
 	ret
+
+	db 0x09, '`', 0, 0, 0, 0, 0, 0, 'q', '1', 0, 0, 0, 'z'
+	db 's', 'a', 'w', '2', 0, 0, 'c', 'x', 'd', 'e', '4', '3'
+	db 0, 0, ' ', 'v', 'f', 't', 'r', '5', 0, 0, 'n', 'b', 'h'
+	db 'g', 'y', '6', 0, 0, 0, 'm', 'j', 'u', '7', '8', 0, 0
+	db ',', 'k', 'i', 'o', '0', '9', 0, 0, '.', '/', 'l', ';'
+	db 'p', '-', 0, 0, 0, 0x27, 0, '[', '=', 0, 0, 0, 0, 0xd, ']'
+	db 0, '/', 0, 0, 0, 0, 0, 0, 0, 0, 0x7f
 
 ps2_layout:
 	db 0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'

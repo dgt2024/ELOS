@@ -42,11 +42,6 @@ IRQCall_switch:
 	mov cl, 1
 	cli
 	call runDevice
-
-	cmp byte[0x702], 0x21
-	jne r
-	nop
-r:
 	movzx eax, byte[0x702]
 	mov ax, word[0x3000+eax*2]
 	mov bl, 3
